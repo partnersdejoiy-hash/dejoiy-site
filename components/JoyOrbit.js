@@ -76,34 +76,51 @@ export default function JoyOrbit() {
   const labels = useRef([]);
   const coreLabel = useRef(null);
   const scene = useRef(null);
+  const activeRef = useRef(0);
   const [live, setLive] = useState(false);
   const [active, setActive] = useState(0);
 
+  // focus = turn the orbit so this part faces the visitor (tap, click, keyboard).
+  // Mouse hover only highlights, so the label does not run away from the cursor.
+  const choose = (i, focus) => {
+    activeRef.current = i;
+    setActive(i);
+    scene.current?.select(i, focus);
+  };
+
   useEffect(() => {
     const el = wrap.current;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!el || !fine || reduced) return;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let disposed = false;
     let cleanup = () => {};
-    import("three")
-      .then((THREE) => {
-        if (disposed) return;
-        const api = mountScene(THREE, el, labels.current, coreLabel.current, () => setLive(true));
-        scene.current = api;
-        cleanup = api.dispose;
-      })
-      .catch(() => {});
+    // three.js loads only when the orbit is about to scroll into view.
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        Promise.all([import("three"), import("three/examples/jsm/environments/RoomEnvironment.js")])
+          .then(([THREE, { RoomEnvironment }]) => {
+            if (disposed) return;
+            const api = mountScene(THREE, RoomEnvironment, el, labels.current, coreLabel.current, {
+              onReady: () => setLive(true),
+              onPick: (i) => choose(i, true),
+            });
+            api.select(activeRef.current, false);
+            scene.current = api;
+            cleanup = api.dispose;
+          })
+          .catch(() => {});
+      },
+      { rootMargin: "200px" },
+    );
+    near.observe(el);
     return () => {
       disposed = true;
+      near.disconnect();
       cleanup();
       scene.current = null;
     };
   }, []);
-
-  useEffect(() => {
-    scene.current?.select(active);
-  }, [active, live]);
 
   const node = NODES[active];
   return (
@@ -131,17 +148,18 @@ export default function JoyOrbit() {
             aria-pressed={i === active}
             aria-controls="joy-orbit-detail"
             style={labelPos(n)}
-            onClick={() => setActive(i)}
-            onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
-            onFocus={() => setActive(i)}
+            onClick={() => choose(i, true)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && choose(i, false)}
+            onFocus={(e) => e.target.matches(":focus-visible") && choose(i, true)}
           >
             {n.label}
           </button>
         ))}
+        {live && <span className="joy-hint" aria-hidden="true">Drag to turn · tap a part</span>}
       </div>
       <figcaption id="joy-orbit-detail" className="joy-detail" aria-live="polite">
         <span className="joy-detail-dot" style={{ background: node.color }} aria-hidden="true" />
-        <span>
+        <span key={node.label} className="joy-detail-body">
           <strong>{node.label}</strong>
           <span className="joy-detail-text">{node.text}</span>
           <Link href={node.href} className="joy-detail-link">
@@ -153,29 +171,75 @@ export default function JoyOrbit() {
   );
 }
 
-function mountScene(THREE, el, labelEls, coreEl, onReady) {
+// A soft round dot, used for shadows, the core glow and the particles.
+function dotTexture(THREE, rgb) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, `rgba(${rgb},1)`);
+  grad.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const easeOutBack = (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+
+function mountScene(THREE, RoomEnvironment, el, labelEls, coreEl, { onReady, onPick }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
+  // Neutral tone mapping keeps the brand hues while the reflections stay soft.
+  renderer.toneMapping = THREE.NeutralToneMapping;
   el.insertBefore(renderer.domElement, el.querySelector(".joy-core-label"));
   renderer.domElement.setAttribute("aria-hidden", "true");
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-  camera.position.set(0, 4.3, 11.6);
-  camera.lookAt(0, -0.1, 0);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = envTex;
+  const camera = new THREE.PerspectiveCamera(31, 1, 0.1, 50);
+  const camHome = new THREE.Vector3(0, 6.4, 10.2);
+  camera.position.copy(camHome);
+  camera.lookAt(0, -0.35, 0);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xe9e0c6, 1.6));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xe9e0c6, 0.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.4);
   sun.position.set(3, 6, 5);
   scene.add(sun);
+
+  const gloss = (color, extra = {}) =>
+    new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(color),
+      roughness: 0.32,
+      clearcoat: 1,
+      clearcoatRoughness: 0.18,
+      envMapIntensity: 0.35,
+      ...extra,
+    });
 
   const world = new THREE.Group();
   scene.add(world);
   const R = 2.5;
-  const ink = new THREE.MeshStandardMaterial({ color: 0x172554, roughness: 0.6 });
+  const ink = new THREE.MeshStandardMaterial({ color: 0x172554, roughness: 0.5 });
 
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 0.022, 10, 200), ink);
+  const shadowTex = dotTexture(THREE, "23,37,84");
+  const shadow = (size, opacity) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(size, size),
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity, depthWrite: false }),
+    );
+    m.rotation.x = -Math.PI / 2;
+    return m;
+  };
+  const floor = shadow(7.4, 0.1);
+  floor.position.y = -0.42;
+  scene.add(floor);
+
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 0.026, 12, 220), ink);
   ring.rotation.x = Math.PI / 2;
   world.add(ring);
   const inner = new THREE.Mesh(
@@ -188,26 +252,69 @@ function mountScene(THREE, el, labelEls, coreEl, onReady) {
 
   const core = new THREE.Mesh(
     new THREE.SphereGeometry(0.6, 64, 64),
-    new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.42 }),
+    gloss(0xffd23f, { emissive: new THREE.Color(0xf59e0b), emissiveIntensity: 0.06 }),
   );
   core.position.y = 0.25;
   world.add(core);
+  const glow = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: dotTexture(THREE, "255,210,63"), transparent: true, opacity: 0.55, depthWrite: false }),
+  );
+  glow.scale.setScalar(2.6);
+  glow.renderOrder = -1;
+  core.add(glow);
+  const coreShadow = shadow(1.6, 0.22);
+  coreShadow.position.y = -0.4;
+  world.add(coreShadow);
 
   // Ring that marks the selected part.
   const halo = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.022, 8, 64), ink);
   halo.rotation.x = Math.PI / 2;
   world.add(halo);
 
-  const nodes = NODES.map((n) => {
+  const nodes = NODES.map((n, i) => {
     const a = (n.angle * Math.PI) / 180;
-    const mesh = new THREE.Mesh(
-      new THREE.SphereGeometry(0.25, 40, 40),
-      new THREE.MeshStandardMaterial({ color: new THREE.Color(n.color), roughness: 0.5 }),
-    );
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.25, 40, 40), gloss(n.color));
     mesh.position.set(R * Math.cos(a), 0, R * Math.sin(a));
+    mesh.userData.index = i;
+    mesh.scale.setScalar(0.001);
     world.add(mesh);
+    const s = shadow(0.75, 0.2);
+    s.position.set(mesh.position.x, -0.38, mesh.position.z);
+    world.add(s);
     return mesh;
   });
+
+  // Slow drifting specks in the brand colours, turning against the orbit.
+  const dust = new THREE.Group();
+  scene.add(dust);
+  {
+    const count = 70;
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const palette = NODES.map((n) => new THREE.Color(n.color));
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 1.1 + Math.random() * 2.4;
+      positions.set([r * Math.cos(a), -0.3 + Math.random() * 1.6, r * Math.sin(a)], i * 3);
+      palette[i % palette.length].toArray(colors, i * 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    dust.add(
+      new THREE.Points(
+        geo,
+        new THREE.PointsMaterial({
+          size: 0.09,
+          map: dotTexture(THREE, "255,255,255"),
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+        }),
+      ),
+    );
+  }
 
   // Dockets: small paper tickets carried between the core and the nodes.
   const paper = [0xffffff, 0xfff1bf, 0xddfbee, 0xd6f1fd];
@@ -217,6 +324,7 @@ function mountScene(THREE, el, labelEls, coreEl, onReady) {
     const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.04, 0.05), ink);
     stripe.position.set(-0.05, 0.002, -0.06);
     mesh.add(stripe);
+    mesh.scale.setScalar(0.001);
     world.add(mesh);
     return { mesh, from: -1, to: i % nodes.length, t: (i / 8) % 1, speed: 0.16 + (i % 3) * 0.04 };
   });
@@ -249,10 +357,74 @@ function mountScene(THREE, el, labelEls, coreEl, onReady) {
   const ro = new ResizeObserver(resize);
   ro.observe(el);
 
-  // Hovering the orbit stops it so the labels are easy to pick.
+  // Turning: drag (mouse or finger) with inertia, auto-spin when left alone,
+  // and a smooth turn that brings a chosen part to the front.
+  let rot = 0;
+  let vel = 0;
+  let target = null;
+  let lastTouch = -10;
   let hovering = false;
-  const onEnter = () => (hovering = true);
-  const onLeave = () => (hovering = false);
+  let drag = null;
+  let dragged = false;
+  const pointer = { x: 0, y: 0 };
+  const raycaster = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+
+  const onDown = (e) => {
+    if (e.button > 0) return;
+    drag = { x: e.clientX, y: e.clientY, lastX: e.clientX };
+    dragged = false;
+  };
+  const onMove = (e) => {
+    if (e.pointerType === "mouse") {
+      const r = el.getBoundingClientRect();
+      pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      pointer.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+    }
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!dragged && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) {
+      dragged = true;
+      el.dataset.dragging = "true";
+    }
+    if (!dragged) return;
+    const step = ((e.clientX - drag.lastX) / Math.max(w, 1)) * Math.PI * 1.6;
+    drag.lastX = e.clientX;
+    rot += step;
+    vel = step;
+    target = null;
+    lastTouch = clock.elapsedTime;
+  };
+  const onUp = (e) => {
+    if (!drag) return;
+    drag = null;
+    delete el.dataset.dragging;
+    lastTouch = clock.elapsedTime;
+    if (dragged || e.type === "pointercancel" || e.target.closest?.("button")) return;
+    // A tap on a sphere picks it.
+    const r = el.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    raycaster.setFromCamera(ndc, camera);
+    const hit = raycaster.intersectObjects(nodes, false)[0];
+    if (hit) onPick(hit.object.userData.index);
+  };
+  // A drag must not also count as a click on a label.
+  const onClickCapture = (e) => {
+    if (!dragged) return;
+    e.stopPropagation();
+    e.preventDefault();
+    dragged = false;
+  };
+  const onEnter = (e) => e.pointerType === "mouse" && (hovering = true);
+  const onLeave = () => {
+    hovering = false;
+    pointer.x = pointer.y = 0;
+  };
+  el.addEventListener("pointerdown", onDown);
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
+  el.addEventListener("click", onClickCapture, true);
   el.addEventListener("pointerenter", onEnter);
   el.addEventListener("pointerleave", onLeave);
 
@@ -266,19 +438,42 @@ function mountScene(THREE, el, labelEls, coreEl, onReady) {
   const clock = new THREE.Clock();
   let raf = 0;
   let ready = false;
-  let speed = 0.07;
+  let spin = 0;
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05);
-    speed += ((hovering ? 0 : 0.07) - speed) * 0.08;
-    world.rotation.y += dt * speed;
-    core.position.y = 0.25 + Math.sin(clock.elapsedTime * 1.2) * 0.05;
+    const t = clock.elapsedTime;
+
+    // Entrance: the ring opens, then the parts pop in one after another.
+    const intro = Math.min(t / 1.4, 1);
+    ring.scale.setScalar(0.7 + 0.3 * easeOutBack(Math.min(t / 0.8, 1)));
+
+    if (drag && dragged) {
+      // rot already follows the finger.
+    } else if (target !== null) {
+      rot += (target - rot) * 0.085;
+      if (Math.abs(target - rot) < 0.002) target = null;
+    } else {
+      vel *= 0.93;
+      rot += vel;
+      const idle = !hovering && t - lastTouch > 3.5;
+      spin += ((idle ? 0.07 : 0) - spin) * 0.04;
+      rot += dt * spin;
+    }
+    world.rotation.y = rot;
+    dust.rotation.y = -rot * 0.4 - t * 0.02;
+
+    core.position.y = 0.25 + Math.sin(t * 1.2) * 0.05;
+    glow.material.opacity = 0.45 + Math.sin(t * 1.6) * 0.1;
 
     nodes.forEach((n, i) => {
-      const target = i === selected ? 1.5 : 1;
-      n.scale.setScalar(n.scale.x + (target - n.scale.x) * 0.12);
+      const grow = Math.min(Math.max((t - 0.35 - i * 0.09) / 0.55, 0), 1);
+      const base = grow === 0 ? 0.001 : easeOutBack(grow);
+      const want = (i === selected ? 1.5 : 1) * base;
+      n.scale.setScalar(grow < 1 ? want : n.scale.x + (want - n.scale.x) * 0.12);
+      n.position.y = Math.sin(t * 1.4 + i * 0.9) * 0.06;
     });
     halo.position.copy(nodes[selected].position);
-    halo.scale.setScalar(1 + Math.sin(clock.elapsedTime * 3) * 0.06);
+    halo.scale.setScalar((1 + Math.sin(t * 3) * 0.06) * intro);
 
     for (const d of dockets) {
       d.t += dt * d.speed;
@@ -295,9 +490,14 @@ function mountScene(THREE, el, labelEls, coreEl, onReady) {
       bezier(prev, a, b, Math.max(d.t - 0.02, 0));
       bezier(d.mesh.position, a, b, d.t);
       d.mesh.rotation.y = Math.atan2(d.mesh.position.x - prev.x, d.mesh.position.z - prev.z);
-      const fade = Math.min(d.t * 6, (1 - d.t) * 6, 1);
+      const fade = Math.min(d.t * 6, (1 - d.t) * 6, 1) * intro;
       d.mesh.scale.setScalar(Math.max(fade, 0.001));
     }
+
+    // Mouse parallax: the camera leans a little towards the pointer.
+    camera.position.x += (camHome.x + pointer.x * 0.9 - camera.position.x) * 0.05;
+    camera.position.y += (camHome.y - pointer.y * 0.5 - camera.position.y) * 0.05;
+    camera.lookAt(0, -0.35, 0);
 
     renderer.render(scene, camera);
 
@@ -305,10 +505,14 @@ function mountScene(THREE, el, labelEls, coreEl, onReady) {
       const label = labelEls[i];
       if (!label) return;
       n.getWorldPosition(tmp);
+      // 0 = behind the core, 1 = nearest the visitor.
+      const depth = (tmp.z / R + 1) / 2;
       tmp.y += 0.62;
       tmp.project(camera);
       label.style.left = `${((tmp.x + 1) / 2) * w}px`;
       label.style.top = `${((1 - tmp.y) / 2) * h}px`;
+      label.style.setProperty("--d", (depth * Math.min(n.scale.x, 1)).toFixed(3));
+      label.style.zIndex = i === selected ? 6 : depth > 0.5 ? 4 : 1;
     });
     if (coreEl) {
       core.getWorldPosition(tmp).project(camera);
@@ -334,20 +538,35 @@ function mountScene(THREE, el, labelEls, coreEl, onReady) {
   loop();
 
   return {
-    select(i) {
+    select(i, focus) {
       selected = i;
+      if (!focus) return;
+      // Node angle a sits at the front (facing the camera) when rot = a - 90°.
+      const want = ((NODES[i].angle - 90) * Math.PI) / 180;
+      const turn = Math.PI * 2;
+      target = want + Math.round((rot - want) / turn) * turn;
+      vel = 0;
+      lastTouch = clock.elapsedTime + 2.5;
     },
     dispose() {
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
+      el.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      el.removeEventListener("click", onClickCapture, true);
       el.removeEventListener("pointerenter", onEnter);
       el.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);
       scene.traverse((o) => {
         o.geometry?.dispose?.();
+        o.material?.map?.dispose?.();
         o.material?.dispose?.();
       });
+      envTex.dispose();
+      pmrem.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     },

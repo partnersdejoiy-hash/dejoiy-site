@@ -2129,6 +2129,49 @@ a.docket:hover .docket-go svg {
   opacity: 0;
   transition: opacity 0.8s ease;
 }
+.joy-orbit[data-live="true"] {
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.joy-orbit[data-dragging="true"] {
+  cursor: grabbing;
+}
+/* In 3D, parts behind the core shrink and fade so labels do not pile up. */
+.joy-orbit[data-live="true"] .joy-label {
+  opacity: calc(0.38 + 0.62 * var(--d, 1));
+  transform: translate(-50%, -50%) scale(calc(0.74 + 0.26 * var(--d, 1)));
+}
+.joy-orbit[data-live="true"] .joy-label[aria-pressed="true"] {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.joy-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  transform: translateX(-50%);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: joy-hint 5s ease 1.6s both;
+}
+@keyframes joy-hint {
+  0%, 100% { opacity: 0; }
+  12%, 80% { opacity: 0.85; }
+}
+.joy-detail-body {
+  animation: joy-detail-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes joy-detail-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .joy-detail-body, .joy-hint { animation: none; }
+}
 .joy-orbit[data-live="true"] canvas {
   opacity: 1;
 }
