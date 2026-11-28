@@ -1,8 +1,6 @@
 import Image from "next/image";
-import PageIntro from "../components/PageIntro";
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { Linkedin, ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const people = [
   {
@@ -61,127 +59,78 @@ const people = [
   },
 ];
 
+function Person({ person, lead }) {
+  return (
+    <li>
+      <div className="portrait-photo">
+        <Image
+          fill
+          src={person.image}
+          alt={`Portrait of ${person.name}`}
+          sizes={lead ? "(max-width: 520px) 100vw, 50vw" : "(max-width: 520px) 100vw, (max-width: 1024px) 50vw, 25vw"}
+        />
+      </div>
+      <h3>{person.name}</h3>
+      <p className="portrait-role">{person.role}</p>
+      <p className="portrait-quote">“{person.quote}”</p>
+    </li>
+  );
+}
+
 export default function OurPeoplePage() {
+  const [first, second, ...team] = people;
   return (
     <>
-      <PageIntro
-        title="The people behind DEJOIY Solutions."
-        description="Operations, service and technology people who care about getting the details right for your customers."
-      />
-      <div className="section-wrap pt-16 md:pt-24 pb-24">
-        <section>
-          <motion.div
-            initial={{ opacity: 0, y: 24, filter: "blur(3px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl mb-14"
-          >
-            <div className="mb-4">
-              <span className="badge">Leadership & Team</span>
-            </div>
-            <h2
-              className="text-[clamp(1.8rem,4vw,3rem)] font-bold leading-tight tracking-tight"
-              style={{ color: "#172554" }}
-            >
-              Meet the people behind DEJOIY
-            </h2>
-            <p
-              className="mt-4 text-[15px] md:text-base leading-relaxed"
-              style={{ color: "#55608A" }}
-            >
-              A modern workforce built around empathy, precision, security and
-              execution quality.
-            </p>
-          </motion.div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {people.map((person, index) => (
-              <motion.div
-                key={`${person.name}-${index}`}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 0.1 + index * 0.06,
-                  duration: 0.55,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                whileHover={{ y: -8 }}
-                className="group relative overflow-hidden rounded-lg min-h-[380px] bg-paper-2"
-              >
-                <Image
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  src={person.image}
-                  alt={person.name}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  style={
-                    index >= 2
-                      ? {
-                          filter:
-                            "brightness(1.35) contrast(1.1) saturate(1.1)",
-                        }
-                      : {}
-                  }
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/30 to-transparent" />
-                <div className="absolute inset-0 flex flex-col justify-end p-5">
-                  <div>
-                    <h3
-                      className="text-[15px] font-semibold leading-snug"
-                      style={{ color: "#172554" }}
-                    >
-                      {person.name}
-                    </h3>
-                    <p
-                      className="text-[11.5px] font-medium mt-0.5"
-                      style={{ color: "#7C3AED" }}
-                    >
-                      {person.role}
-                    </p>
-                    <p
-                      className="mt-2.5 text-[12px] leading-relaxed italic"
-                      style={{ color: "#55608A" }}
-                    >
-                      "{person.quote}"
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+      <section className="stage-hero" data-stock="mint">
+        <div className="section-wrap">
+          <h1>
+            Great humans,
+            <br />
+            by name.
+          </h1>
+          <p className="stage-sub">The people behind DEJOIY Solutions.</p>
+          <p className="lede">
+            Operations, service and technology people who care about getting
+            the details right for your customers.
+          </p>
+        </div>
+      </section>
 
-        <section className="mt-20">
-          <div className="relative overflow-hidden rounded-lg p-10 md:p-14 bg-mint-soft">
-            <div className="relative max-w-3xl">
-              <span className="badge mb-5 inline-flex">Growing Team</span>
-              <h2
-                className="text-2xl md:text-4xl font-bold leading-tight"
-                style={{ color: "#172554" }}
-              >
-                We're thrilled to welcome more people to this wall
-              </h2>
-              <p
-                className="mt-4 text-sm md:text-base leading-relaxed max-w-2xl"
-                style={{ color: "#55608A" }}
-              >
-                The people you see here are shaping DEJOIY today — and we're
-                excited to welcome many more innovators, builders and dreamers
-                to our team.
-              </p>
-              <Link
-                href="/careers"
-                className="button-primary group mt-8"
-              >
-                See open roles
-                <ArrowRight
-                  size={14}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </Link>
-            </div>
+      <section className="section-wrap" style={{ paddingTop: "clamp(64px, 8vw, 120px)" }} aria-labelledby="lead-title">
+        <h2 id="lead-title" className="section-title mb-10">
+          Leadership.
+        </h2>
+        <ul className="portraits portraits-lead">
+          <Person person={first} lead />
+          <Person person={second} lead />
+        </ul>
+      </section>
+
+      <section className="section-wrap section-space" aria-labelledby="team-title">
+        <h2 id="team-title" className="section-title mb-10">
+          The team.
+        </h2>
+        <ul className="portraits">
+          {team.map((p) => (
+            <Person key={p.name} person={p} />
+          ))}
+        </ul>
+      </section>
+
+      <section className="section-wrap section-space pb-24">
+        <div className="case-file" style={{ background: "var(--mint-soft)", "--tab": "#047857" }}>
+          <div className="case-file-body" style={{ gridColumn: "1 / -1" }}>
+            <h2 className="section-title">Room for more great humans.</h2>
+            <p className="section-copy">
+              The people you see here are shaping DEJOIY today. If you bring
+              care, curiosity and good judgment, we would like to hear from you.
+            </p>
+            <Link href="/careers" className="button-primary mt-8">
+              See roles <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Mail, MapPin, Clock, Check } from "lucide-react";
-import PageIntro from "../components/PageIntro";
 import ContactForm from "../components/ContactForm";
 
 const contactDetails = [
@@ -12,10 +11,20 @@ const contactDetails = [
 export default function ContactPage() {
   return (
     <>
-      <PageIntro
-        title="Talk to DEJOIY Solutions."
-        description="Tell us about your goals and we’ll work out the right support, AI operations or back-office approach with you."
-      />
+      <section className="stage-hero" data-stock="yellow">
+        <div className="section-wrap">
+          <h1>
+            Let’s talk about
+            <br />
+            your operations.
+          </h1>
+          <p className="stage-sub">A conversation, not a sales script.</p>
+          <p className="lede">
+            Tell us about your goals and we’ll work out the right support, AI
+            operations or back-office approach with you.
+          </p>
+        </div>
+      </section>
       <div className="section-wrap pt-12 md:pt-20 pb-24">
         <p className="mb-10 text-ink-2">
           Looking for careers or employee documents?{" "}

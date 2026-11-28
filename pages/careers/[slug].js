@@ -1,5 +1,5 @@
 import Link from "next/link";
-import PageIntro from "../../components/PageIntro";
+import { ArrowLeft, Check } from "lucide-react";
 import SEO from "../../components/SEO";
 import ApplicationForm from "../../components/ApplicationForm";
 import { jobs } from "../../data/jobs";
@@ -17,39 +17,53 @@ export default function Role({ job }) {
   return (
     <>
       <SEO title={job.title + " — Careers"} description={job.description} />
-      <PageIntro
-        eyebrow={job.dept}
-        title={job.title}
-        description={job.description}
-      />
-      <div className="section-wrap grid lg:grid-cols-2 gap-12 pb-20">
-        <div>
-          <Link href="/careers#roles" className="text-ink text-sm">
-            ← All roles
+      <section className="stage-hero" data-stock="mint">
+        <div className="section-wrap">
+          <Link href="/careers#roles" className="stage-kicker-link">
+            <ArrowLeft size={16} aria-hidden="true" /> All roles
           </Link>
-          <p className="mt-6 text-ink-2">{job.location}</p>
+          <h1>{job.title}</h1>
+          <p className="lede" style={{ marginTop: "1.5rem" }}>
+            {job.description}
+          </p>
+          <div className="article-meta mt-8">
+            <span className="chip" style={{ background: "#fff" }}>{job.dept}</span>
+            <span className="chip" style={{ background: "#fff" }}>{job.location}</span>
+            <span className="chip" style={{ background: "#fff" }}>Register your interest</span>
+          </div>
+        </div>
+      </section>
+      <div className="section-wrap grid lg:grid-cols-12 gap-12 lg:gap-16 pb-24" style={{ paddingTop: "clamp(56px, 7vw, 104px)" }}>
+        <div className="lg:col-span-5 article-prose">
           {[
             ["What the work involves", job.responsibilities],
             ["What you bring", job.skills],
           ].map(([title, items]) => (
-            <section key={title} className="mt-9">
-              <h2 className="text-2xl font-semibold mb-5">{title}</h2>
-              <ul className="list-disc pl-5 space-y-4 text-ink-2 leading-relaxed">
+            <section key={title}>
+              <h2>{title}</h2>
+              <ul className="list-none !p-0 mt-6 space-y-4">
                 {items.map((t) => (
-                  <li key={t}>{t}</li>
+                  <li key={t} className="flex gap-3">
+                    <Check size={20} className="mt-1 shrink-0 text-ink" aria-hidden="true" />
+                    {t}
+                  </li>
                 ))}
               </ul>
             </section>
           ))}
-          <p className="text-sm text-ink-2 mt-9">
+          <p className="notice mt-12" style={{ background: "var(--mint-soft)" }}>
             This form registers your interest. Our team will review your
             application against relevant opportunities and confirm the role
             details directly.
           </p>
         </div>
-        <div className="glass rounded-3xl p-6 md:p-8">
-          <h2 className="text-2xl font-semibold mb-6">Introduce yourself</h2>
-          <ApplicationForm role={job.title} />
+        <div className="lg:col-span-7">
+          <div className="consult-form lg:sticky lg:top-28">
+            <div className="consult-form-head">
+              <h2 className="text-2xl font-semibold m-0">Introduce yourself</h2>
+            </div>
+            <ApplicationForm role={job.title} />
+          </div>
         </div>
       </div>
     </>

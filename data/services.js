@@ -1,6 +1,8 @@
 export const services = [
   {
     slug: "customer-experience",
+    stock: "yellow",
+    code: "CX",
     title: "Customer Experience",
     short: "Support that feels like your brand.",
     description:
@@ -20,6 +22,8 @@ export const services = [
   },
   {
     slug: "back-office",
+    stock: "sky",
+    code: "BO",
     title: "Back Office Operations",
     short: "Bring order to everyday operations.",
     description:
@@ -35,6 +39,8 @@ export const services = [
   },
   {
     slug: "ai-data-operations",
+    stock: "purple",
+    code: "AD",
     title: "AI Data Operations",
     short: "Better data. More dependable AI.",
     description:
@@ -50,6 +56,8 @@ export const services = [
   },
   {
     slug: "trust-safety",
+    stock: "mint",
+    code: "TS",
     title: "Trust & Safety",
     short: "Careful decisions at critical moments.",
     description:
@@ -65,6 +73,8 @@ export const services = [
   },
   {
     slug: "content-moderation",
+    stock: "yellow",
+    code: "CM",
     title: "Content Moderation",
     short: "Human judgment for digital communities.",
     description:
@@ -80,6 +90,8 @@ export const services = [
   },
   {
     slug: "sales-support",
+    stock: "mint",
+    code: "SS",
     title: "Sales Support",
     short: "Give your sales team time to sell.",
     description:
@@ -99,6 +111,8 @@ export const services = [
   },
   {
     slug: "ai-model-training",
+    stock: "purple",
+    code: "MT",
     title: "AI Model Training",
     short: "Human feedback with a clear standard.",
     description:
@@ -114,6 +128,8 @@ export const services = [
   },
   {
     slug: "financial-compliance",
+    stock: "sky",
+    code: "FC",
     title: "Financial Compliance Support",
     short: "Disciplined support for sensitive workflows.",
     description:

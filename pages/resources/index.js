@@ -2,7 +2,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { Search, ArrowUpRight, FileText, BookOpen } from "lucide-react";
 import SEO from "../../components/SEO";
-import PageIntro from "../../components/PageIntro";
 import { resources } from "../../data/resources";
 export default function Resources() {
   const [search, setSearch] = useState(""),
@@ -20,12 +19,21 @@ export default function Resources() {
         title="Resource library"
         description="Open DEJOIY guides and downloadable checklists for BPO planning, service delivery and employee verification. No email required."
       />
-      <PageIntro
-        eyebrow="The DEJOIY resource library"
-        title="A little knowledge. A better next move."
-        description="Practical guides for better operations and clearer conversations. Read, save and share — no email gate."
-      />
-      <section className="section-wrap pb-20">
+      <section className="stage-hero" data-stock="purple">
+        <div className="section-wrap">
+          <h1>
+            A little knowledge.
+            <br />
+            A better next move.
+          </h1>
+          <p className="stage-sub">Field notes, checklists and playbooks.</p>
+          <p className="lede">
+            Practical guides for better operations and clearer conversations.
+            Read, save and share. No email, no account.
+          </p>
+        </div>
+      </section>
+      <section className="section-wrap pb-24" style={{ paddingTop: "clamp(56px, 7vw, 104px)" }}>
         <div className="resource-toolbar">
           <label className="help-search">
             <Search size={18} />
@@ -42,7 +50,7 @@ export default function Resources() {
           </Link>
         </div>
         <div
-          className="flex flex-wrap gap-2 my-7"
+          className="filters my-7"
           role="group"
           aria-label="Filter resources"
         >
@@ -50,7 +58,6 @@ export default function Resources() {
             <button
               key={c}
               aria-pressed={category === c}
-              className={category === c ? "button-primary" : "button-secondary"}
               onClick={() => setCategory(c)}
             >
               {c}
@@ -64,16 +71,9 @@ export default function Resources() {
         <div className="resource-grid">
           {matches.map((r, i) => (
             <article className="resource-card" key={r.slug}>
-              <div className={`resource-cover resource-cover-${i % 3}`}>
-                <FileText size={38} strokeWidth={1} />
-                <span>
-                  DEJOIY
-                  <br />
-                  FIELD NOTES
-                </span>
-                <span className="resource-cover-number">
-                  0{resources.indexOf(r) + 1}
-                </span>
+              <div className="resource-cover" data-stock={["yellow", "sky", "mint"][i % 3]}>
+                <FileText size={34} strokeWidth={1.4} aria-hidden="true" />
+                <span>DEJOIY Field Notes</span>
               </div>
               <div className="p-6">
                 <span className="eyebrow">{r.category}</span>
@@ -117,7 +117,6 @@ export default function Resources() {
         )}
         <div className="help-resource-banner mt-12">
           <div>
-            <span className="eyebrow">Put the ideas to work</span>
             <h2>Let’s talk about your operation.</h2>
             <p>
               Bring your questions. We’ll work through the next steps together.

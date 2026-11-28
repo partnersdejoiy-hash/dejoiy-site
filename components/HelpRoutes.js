@@ -15,7 +15,6 @@ const routes = [
     copy: "Explore customer experience, back-office and AI-assisted delivery.",
     href: "/contact",
     icon: BriefcaseBusiness,
-    number: "01",
   },
   {
     title: "Find your next chapter",
@@ -23,7 +22,6 @@ const routes = [
     copy: "Explore our roles, meet the team and register your interest.",
     href: "/careers",
     icon: Users,
-    number: "02",
   },
   {
     title: "Get the documents you need",
@@ -31,7 +29,6 @@ const routes = [
     copy: "Letters, clearance updates and support after your employment.",
     href: "/employee-documents",
     icon: FileText,
-    number: "03",
   },
   {
     title: "Verify employment",
@@ -39,7 +36,6 @@ const routes = [
     copy: "A clear route for organisations with employee authorisation.",
     href: "/employee-verification",
     icon: ShieldCheck,
-    number: "04",
   },
 ];
 export default function HelpRoutes({ compact = false }) {
@@ -49,6 +45,7 @@ export default function HelpRoutes({ compact = false }) {
         <MotionLink
           href={r.href}
           className="help-route"
+          data-stock={["yellow", "mint", "sky", "purple"][index]}
           key={r.href}
           initial={{ y: 14 }}
           whileInView={{ y: 0 }}
@@ -59,9 +56,8 @@ export default function HelpRoutes({ compact = false }) {
             <span className="help-icon">
               <Icon size={23} aria-hidden="true" />
             </span>
-            <span className="text-xs text-slate-500 font-mono">{r.number}</span>
           </div>
-          <span className="eyebrow mt-7 block">{r.label}</span>
+          <span className="help-route-label">{r.label}</span>
           <h2>{r.title}</h2>
           <p>{r.copy}</p>
           <span className="help-route-link">

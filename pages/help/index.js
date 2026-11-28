@@ -23,88 +23,70 @@ export default function Help() {
         title="Help & Documents"
         description="Find the right team, request employee documents, check verification requirements and explore DEJOIY guides."
       />
-      <section className="help-hero section-wrap">
-        <div>
-          <Link href="/" className="help-breadcrumb">
-            DEJOIY / SUPPORT CENTRE
-          </Link>
-          <span className="badge mt-8 mb-5">People first. Every step.</span>
-          <h1>
-            Good support starts
-            <br />
-            with a <span className="gradient-text">clear next step.</span>
-          </h1>
-          <p>
-            Here for your business. Here for your career.
-            <br className="hidden sm:block" /> Here when you need a little help.
-          </p>
-          <div className="flex flex-wrap gap-3 mt-8">
-            <a href="#find-help" className="button-primary">
-              Find the right team <ArrowUpRight size={17} />
-            </a>
-            <Link href="/help/track" className="button-secondary">
-              Track a request
-            </Link>
-          </div>
-        </div>
-        <div className="help-hero-card">
-          <div className="flex justify-between items-center">
-            <span className="eyebrow">A little clarity goes a long way</span>
-            <FileCheck2 className="text-ink-300" />
-          </div>
-          <h2>
-            Your next step,
-            <br />
-            made simple.
-          </h2>
-          {[
-            [Mail, "Choose your request", "Find the right place to start."],
-            [
-              ClipboardCheck,
-              "Know what to prepare",
-              "See exactly what the team needs.",
-            ],
-            [
-              FileCheck2,
-              "Get the right next step",
-              "Clear guidance throughout the process.",
-            ],
-          ].map(([Icon, t, d], i) => (
-            <div className="help-mini-step" key={t}>
-              <span>
-                <Icon size={18} />
-              </span>
-              <div>
-                <h3>{t}</h3>
-                <p>{d}</p>
-              </div>
-              <small>0{i + 1}</small>
+      <section className="stage-hero" data-stock="yellow">
+        <div className="section-wrap stage-hero-grid">
+          <div>
+            <h1>
+              Good support starts
+              <br />
+              with a clear next step.
+            </h1>
+            <p className="stage-sub">Help & Docs from DEJOIY Solutions.</p>
+            <p className="lede">
+              Here for your business. Here for your career. Here when you need
+              a little help.
+            </p>
+            <div className="hero-actions">
+              <a href="#find-help" className="button-primary">
+                Find the right team <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+              <Link href="/help/track" className="button-secondary">
+                Track a request
+              </Link>
             </div>
-          ))}
-          <p className="help-card-foot">
-            No account needed to explore or enquire.
-          </p>
+          </div>
+          <div className="ticket" aria-hidden="true" style={{ "--tear": "78%" }}>
+            <div className="ticket-top">
+              <div className="ticket-ref">
+                <span>Your request</span>
+                <strong>3 steps</strong>
+              </div>
+              <ul className="list-none p-0 m-0 mt-6 grid gap-5">
+                {[
+                  [Mail, "Choose your request", "Find the right place to start."],
+                  [ClipboardCheck, "Know what to prepare", "See exactly what the team needs."],
+                  [FileCheck2, "Get the right next step", "Clear guidance throughout."],
+                ].map(([Icon, title, text]) => (
+                  <li key={title} className="flex gap-4 items-start">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow-soft">
+                      <Icon size={18} />
+                    </span>
+                    <span>
+                      <strong className="block font-semibold">{title}</strong>
+                      <span className="text-ink-2 text-sm">{text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="ticket-bottom">
+              <span className="ticket-status">No account needed</span>
+            </div>
+          </div>
         </div>
       </section>
-      <section id="find-help" className="section-wrap pb-16 scroll-mt-28">
-        <div className="section-heading-row">
-          <div>
-            <span className="eyebrow">START HERE</span>
-            <h2 className="text-3xl font-semibold mt-3">
-              What brings you to DEJOIY?
-            </h2>
-          </div>
-          <p className="text-ink-2 max-w-sm">
-            Four clear paths. The right team.
-            <br />
-            Less searching, more moving forward.
+      <section id="find-help" className="section-wrap pb-16 scroll-mt-28" style={{ paddingTop: "clamp(64px, 8vw, 120px)" }}>
+        <div className="capabilities-head">
+          <h2 className="section-title">What brings you here?</h2>
+          <p className="section-copy">
+            Four clear paths to the right team. Less searching, more moving
+            forward.
           </p>
         </div>
         <HelpRoutes />
       </section>
       <section className="section-wrap help-faq-section">
         <div>
-          <span className="eyebrow">Answers, without the wait</span>
           <h2 className="section-title mt-4">
             A few things
             <br />

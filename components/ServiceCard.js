@@ -3,27 +3,15 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { findService } from "../data/services";
 
-// Each service is printed on its own docket stock with a short reference code.
-const docket = {
-  "customer-experience": ["yellow", "CX"],
-  "back-office": ["sky", "BO"],
-  "ai-data-operations": ["purple", "AD"],
-  "trust-safety": ["mint", "TS"],
-  "content-moderation": ["yellow", "CM"],
-  "sales-support": ["mint", "SS"],
-  "ai-model-training": ["purple", "MT"],
-  "financial-compliance": ["sky", "FC"],
-};
 
 export default function ServiceCard({ slug, title }) {
   const service = findService(slug || title);
   if (!service) return null;
-  const [stock, code] = docket[service.slug] || ["white", "DS"];
   return (
     <Link
       href={`/services/${service.slug}`}
       className="docket"
-      data-stock={stock}
+      data-stock={service.stock}
     >
       <div className="docket-body">
         <div className="docket-photo">
@@ -47,7 +35,7 @@ export default function ServiceCard({ slug, title }) {
       </div>
       <div className="docket-stub">
         <span className="docket-ref">
-          Service ref <strong>DJS-{code}</strong>
+          Service ref <strong>DJS-{service.code}</strong>
         </span>
         <span className="docket-go">
           Explore <ArrowUpRight size={17} aria-hidden="true" />

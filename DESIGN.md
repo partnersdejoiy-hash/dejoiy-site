@@ -159,6 +159,14 @@ Stock-coloured ticket: photo stub, title, one-line promise, description, tag chi
 ### Route docket
 One white docket with four stages, each pressed with a rotated ring stamp (Discover, Design, Deliver, Improve) that animates in on scroll where scroll timelines exist.
 
+### Inner-page patterns
+- **Stage hero:** every top-level page opens on a full stock-coloured band (sky for services and industries, mint for careers and people, purple for insights, case studies and resources, yellow for about, contact and help) with a two-line display headline, a Bricolage sub-line and a lede.
+- **Ticket:** a large vertical docket used as the hero visual on service and help pages, with reference, rows, a perforated foot, status pill and an orange stamp.
+- **Trio:** three large statements with short colour bars, used for steps and principles.
+- **Measures field:** navy band listing agreed measures in display type, always with the "planning measures, not guarantees" note.
+- **Rail:** horizontally scrolling mini-dockets for related services.
+- **Panels, portraits, job rows, article layout, feature card:** see `styles/globals.css`, section "Inner pages".
+
 ## Do's and Don'ts
 
 ### Do:

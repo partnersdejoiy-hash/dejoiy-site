@@ -1,23 +1,27 @@
 import Link from "next/link";
-import { Download, Printer, Check } from "lucide-react";
+import { Download, Printer, Check, ArrowLeft } from "lucide-react";
 import SEO from "../../components/SEO";
-import PageIntro from "../../components/PageIntro";
 import { resources } from "../../data/resources";
 export default function Resource({ resource: r }) {
   return (
     <>
       <SEO title={r.title} description={r.description} />
-      <PageIntro
-        eyebrow={`${r.category} · Field notes`}
-        title={r.title}
-        description={r.description}
-      />
-      <section className="section-wrap pb-20 resource-detail">
-        <aside className="portal-panel h-fit">
-          <Link href="/resources" className="text-sm text-ink">
-            ← Resource library
+      <header className="article-hero">
+        <div className="section-wrap">
+          <Link href="/resources" className="stage-kicker-link">
+            <ArrowLeft size={16} aria-hidden="true" /> Resource library
           </Link>
-          <h2 className="text-lg font-semibold mt-6">At a glance</h2>
+          <div className="article-meta">
+            <span className="chip">{r.category}</span>
+            <span className="chip">Field notes</span>
+          </div>
+          <h1>{r.title}</h1>
+          <p className="lede">{r.description}</p>
+        </div>
+      </header>
+      <section className="section-wrap pb-24 resource-detail">
+        <aside className="portal-panel h-fit">
+          <h2 className="text-lg font-semibold">At a glance</h2>
           <dl className="resource-meta">
             <div>
               <dt>Format</dt>
@@ -54,9 +58,8 @@ export default function Resource({ resource: r }) {
           </p>
         </aside>
         <article className="resource-article">
-          {r.sections.map(([title, items], i) => (
+          {r.sections.map(([title, items]) => (
             <section key={title}>
-              <span className="eyebrow">0{i + 1}</span>
               <h2>{title}</h2>
               <ul>
                 {items.map((item) => (
@@ -84,7 +87,6 @@ export default function Resource({ resource: r }) {
               {r.category === "People support"
                 ? "Start an authorised request"
                 : "Discuss your requirements"}{" "}
-              ↗
             </Link>
           </div>
         </article>

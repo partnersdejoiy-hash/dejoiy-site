@@ -5,6 +5,7 @@ import JoyOrbit from "../components/JoyOrbit";
 import ServiceCard from "../components/ServiceCard";
 import WorkflowStory from "../components/WorkflowStory";
 import ContactForm from "../components/ContactForm";
+import CaseFile from "../components/CaseFile";
 import { services } from "../data/services";
 import { industries } from "../data/industries";
 import { insights } from "../data/insights";
@@ -176,46 +177,7 @@ export default function Home() {
               a delivery.
             </p>
           </div>
-          <article className="case-file">
-            <div className="case-file-media">
-              <Image
-                src={example.image}
-                alt="A warehouse team sorting orders and returns"
-                fill
-                sizes="(max-width: 900px) 100vw, 40vw"
-              />
-            </div>
-            <div className="case-file-body">
-              <span className="case-flag">Illustrative example, not a client engagement</span>
-              <h3>{example.title}</h3>
-              <dl className="case-fields">
-                <div>
-                  <dt>Challenge</dt>
-                  <dd>
-                    Order-status, return and refund queries arrive through
-                    separate channels and customers repeat themselves.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Approach</dt>
-                  <dd>
-                    Group contacts by reason, map order and return policies,
-                    agree handoffs, then pilot with a small team.
-                  </dd>
-                </div>
-                <div>
-                  <dt>What we measure</dt>
-                  <dd>
-                    Repeat contacts, resolution time and quality against a
-                    baseline agreed before launch.
-                  </dd>
-                </div>
-              </dl>
-              <Link href={`/insights/${example.slug}`} className="button-secondary">
-                Read the full example <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
-          </article>
+          <CaseFile />
         </section>
       )}
 

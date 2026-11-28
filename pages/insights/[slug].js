@@ -1,59 +1,85 @@
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import SEO from "../../components/SEO";
-import PageIntro from "../../components/PageIntro";
+import InsightCard from "../../components/InsightCard";
 import { insights } from "../../data/insights";
+
+const anchor = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 export default function Article({ article }) {
+  const related = insights.filter((a) => a.slug !== article.slug).slice(0, 3);
   return (
     <>
       <SEO title={article.title} description={article.excerpt} />
-      <PageIntro
-        eyebrow={article.category}
-        title={article.title}
-        description={article.excerpt}
-      />
-      <article className="section-wrap pb-20">
-        <div className="relative h-56 md:h-80 rounded-3xl overflow-hidden mb-10">
-          <Image
-            src={article.image}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="article-body">
-          <Link href="/insights" className="text-sm text-ink">
-            ← All insights
+      <header className="article-hero">
+        <div className="section-wrap">
+          <Link href="/insights" className="stage-kicker-link">
+            <ArrowLeft size={16} aria-hidden="true" /> All insights
           </Link>
+          <div className="article-meta">
+            <span className="chip">{article.category}</span>
+            {article.illustrative && (
+              <span className="chip" data-tone="purple">
+                Illustrative example
+              </span>
+            )}
+          </div>
+          <h1>{article.title}</h1>
+          <p className="lede">{article.excerpt}</p>
+        </div>
+      </header>
+      <div className="section-wrap">
+        <figure className="wide-photo">
+          <Image src={article.image} alt="" fill priority sizes="(max-width: 1320px) 100vw, 1240px" />
+        </figure>
+      </div>
+      <article className="section-wrap article-layout pb-24">
+        <aside className="article-aside" aria-label="In this article">
+          <strong>In this article</strong>
+          <nav>
+            {article.sections.map(([title]) => (
+              <a key={title} href={`#${anchor(title)}`}>
+                {title}
+              </a>
+            ))}
+          </nav>
+        </aside>
+        <div className="article-prose">
           {article.illustrative && (
-            <p className="mt-6 p-5 border border-purple-400/30 rounded-xl bg-purple-400/5 text-sm">
+            <p className="notice" style={{ marginTop: 0, marginBottom: "3rem" }}>
               Illustrative delivery example. This is not a client testimonial or
               a claim of achieved results.
             </p>
           )}
           {article.sections.map(([title, body]) => (
-            <motion.section
-              key={title}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-            >
-              <h2>{title}</h2>
+            <section key={title}>
+              <h2 id={anchor(title)}>{title}</h2>
               <p>{body}</p>
-            </motion.section>
+            </section>
           ))}
-          <div className="mt-12 border-t border-black/20 pt-8">
-            <p>Want to explore this approach for your business?</p>
-            <Link href="/contact" className="button-primary mt-5">
-              Talk to DEJOIY ↗
+          <div className="consult-form mt-16" style={{ background: "var(--yellow-soft)", boxShadow: "none" }}>
+            <h2 className="text-2xl font-semibold m-0">Want this approach for your business?</h2>
+            <p className="text-ink-2 mt-3">
+              Tell us about your customers and processes. We’ll work through
+              the right approach with you.
+            </p>
+            <Link href="/contact" className="button-primary mt-6">
+              Talk to DEJOIY <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </article>
+      <section className="section-wrap pb-24" aria-labelledby="related-title">
+        <h2 id="related-title" className="section-title mb-10">
+          Keep reading.
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {related.map((a, i) => (
+            <InsightCard key={a.slug} {...a} index={i} />
+          ))}
+        </div>
+      </section>
     </>
   );
 }

@@ -1,37 +1,74 @@
 import Image from "next/image";
-import PageIntro from "../components/PageIntro";
 import CallToAction from "../components/CallToAction";
 import { industries } from "../data/industries";
 
 export default function IndustriesPage() {
   return (
     <>
-      <PageIntro
-        title="Support shaped by your industry."
-        description="Every sector has its own policies, peaks and sensitive moments. DEJOIY Solutions builds the workflow, training and quality checks around yours."
-      />
-      <section className="section-wrap pt-16 md:pt-24" aria-label="Industries we support">
-        <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
+      <section className="stage-hero" data-stock="sky">
+        <div className="section-wrap">
+          <h1>
+            Your industry.
+            <br />
+            Your rules.
+          </h1>
+          <p className="stage-sub">Support shaped around the way your sector works.</p>
+          <p className="lede">
+            Every sector has its own policies, peaks and sensitive moments.
+            DEJOIY Solutions builds the workflow, training and quality checks
+            around yours, not the other way round.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-wrap" style={{ paddingTop: "clamp(64px, 8vw, 120px)" }} aria-labelledby="adapt-title">
+        <h2 id="adapt-title" className="section-title mb-12">
+          What changes from sector to sector.
+        </h2>
+        <ul className="trio">
+          <li>
+            <p>Your policies become our playbook.</p>
+            <small>Refunds, verification, escalation and tone, written down before go-live.</small>
+          </li>
+          <li>
+            <p>Your peaks set the plan.</p>
+            <small>Sales seasons, launches and incidents are planned for, not discovered.</small>
+          </li>
+          <li>
+            <p>Sensitive moments get people.</p>
+            <small>Health, money and safety questions route to trained, authorised reviewers.</small>
+          </li>
+        </ul>
+      </section>
+
+      <section className="section-wrap section-space" aria-labelledby="list-title">
+        <h2 id="list-title" className="section-title mb-12">
+          Where we work.
+        </h2>
+        <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 list-none p-0 m-0">
           {industries.map((industry) => (
             <li key={industry.title}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-paper-2">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-paper-2">
                 <Image
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   src={industry.image}
                   alt=""
                   className="object-cover"
                 />
               </div>
-              <h2 className="mt-5 text-2xl font-semibold leading-tight tracking-tight m-0">
+              <h3 className="mt-6 text-3xl font-semibold leading-tight tracking-tight m-0">
                 {industry.title}
-              </h2>
-              <p className="mt-2 font-semibold text-ink">{industry.short}</p>
-              <p className="mt-2 text-ink-2 leading-relaxed">{industry.description}</p>
+              </h3>
+              <p className="mt-2 text-lg font-semibold text-ink">{industry.short}</p>
+              <p className="mt-2 text-lg text-ink-2 leading-relaxed max-w-xl">
+                {industry.description}
+              </p>
             </li>
           ))}
         </ul>
       </section>
+
       <CallToAction />
     </>
   );
