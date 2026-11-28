@@ -18,7 +18,7 @@ const env = {
   RESEND_API_KEY: "test-only",
   FROM_EMAIL: "test@example.com",
   DOCUMENTS_STAFF_EMAILS: "hr@example.com",
-  DOCUMENTS_SITE_URL: "https://business.dejoiy.com",
+  DOCUMENTS_SITE_URL: "https://solutions.dejoiy.com",
   NODE_ENV: "production",
 };
 let clock = Date.now(),

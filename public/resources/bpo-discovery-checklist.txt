@@ -23,4 +23,4 @@ START THE DISCUSSION
 - Do not include customer records, passwords or confidential production data in an initial website enquiry.
 
 General planning guidance. Scope and response commitments are agreed with the DEJOIY team.
-https://business.dejoiy.com/help
+https://solutions.dejoiy.com/help

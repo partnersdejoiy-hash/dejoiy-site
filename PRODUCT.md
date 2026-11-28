@@ -15,7 +15,7 @@ web
 
 ## Product Purpose
 
-business.dejoiy.com is the public website of **DEJOIY Solutions**, the business-services (BPO, customer experience and AI-assisted operations) arm of DEJOIY India Private Limited, New Delhi. It explains what DEJOIY Solutions does, earns trust, and turns qualified visitors into consultation enquiries. It also hosts careers, help & documents, and employment verification flows that must keep working. Success: a business visitor understands the services within seconds, trusts the company, and submits a real enquiry.
+solutions.dejoiy.com is the public website of **DEJOIY Solutions**, the business-services (BPO, customer experience and AI-assisted operations) arm of DEJOIY India Private Limited, New Delhi. It explains what DEJOIY Solutions does, earns trust, and turns qualified visitors into consultation enquiries. It also hosts careers, help & documents, and employment verification flows that must keep working. Success: a business visitor understands the services within seconds, trusts the company, and submits a real enquiry.
 
 ## Positioning
 

@@ -40,7 +40,7 @@ export const resources = [
       ],
     ],
     filename: "bpo-discovery-checklist.txt",
-    bytes: 1334,
+    bytes: 1335,
     updated: "2026-09-29",
   },
   {
@@ -85,7 +85,7 @@ export const resources = [
       ],
     ],
     filename: "service-handoff-playbook.txt",
-    bytes: 1245,
+    bytes: 1246,
     updated: "2026-09-29",
   },
   {
@@ -130,7 +130,7 @@ export const resources = [
       ],
     ],
     filename: "employment-verification-checklist.txt",
-    bytes: 1413,
+    bytes: 1414,
     updated: "2026-09-29",
   },
 ];

@@ -55,7 +55,7 @@ export default function SEO({ title, description, noindex = false }) {
   const t = `${title || fallback[0]} | DEJOIY Solutions`;
   const d = description || fallback[1];
   const canonical =
-    "https://business.dejoiy.com" + router.asPath.split("?")[0].split("#")[0];
+    "https://solutions.dejoiy.com" + router.asPath.split("?")[0].split("#")[0];
   return (
     <Head>
       <title>{t}</title>
@@ -73,7 +73,7 @@ export default function SEO({ title, description, noindex = false }) {
       <meta property="og:site_name" content="DEJOIY Solutions" />
       <meta
         property="og:image"
-        content="https://business.dejoiy.com/favicon.png"
+        content="https://solutions.dejoiy.com/favicon.png"
       />
       <meta name="twitter:card" content="summary" />
       {noindex && <meta name="robots" content="noindex,follow" key="robots" />}

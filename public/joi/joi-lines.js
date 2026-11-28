@@ -1,4 +1,4 @@
-/* What Joi says on business.dejoiy.com, per page (first part of the URL). */
+/* What Joi says on solutions.dejoiy.com, per page (first part of the URL). */
 window.JOI_ASSETS = '/joi/';
 window.JOI_LINES = {
   home: { hero: ["Hi, I'm Joi! This is DEJOIY Solutions: real teams running support and operations for you.", [['Our services', '/services'], ['Talk to us', '/contact']]] },

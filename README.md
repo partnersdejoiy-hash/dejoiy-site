@@ -1,6 +1,6 @@
 # DEJOIY Solutions website
 
-Public BPO and customer experience website for `https://business.dejoiy.com`.
+Public BPO and customer experience website for `https://solutions.dejoiy.com`.
 Built with Next.js 14 Pages Router, React, Tailwind and Framer Motion.
 
 ## Develop and verify
@@ -133,7 +133,7 @@ No production database or staff permissions are implicitly provisioned by this c
    Optionally set `DOCUMENTS_NOTIFY_EMAIL`; otherwise the first approved reviewer
    receives portal notifications. Email fallback uses this variable, then
    `CONTACT_EMAIL`, then the existing `hello@corp.dejoiy.com` mailbox.
-3. Set `DOCUMENTS_SITE_URL=https://business.dejoiy.com`. For local testing use the
+3. Set `DOCUMENTS_SITE_URL=https://solutions.dejoiy.com`. For local testing use the
    actual localhost origin. A preview must use its own origin and isolated database.
 4. Pull environment configuration securely to ignored `.env.local`, then run
    `npm run documents:migrate` with Node 20+. The additive schema creates only
