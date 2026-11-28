@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00+05:30",
+  "title": "Design System: DEJOIY Solutions",
+  "extensions": {
+    "colorMeta": {
+      "yellow": { "role": "primary", "displayName": "DEJOIY Yellow" },
+      "ink": { "role": "neutral", "displayName": "Deep Enterprise Navy" },
+      "paper": { "role": "neutral", "displayName": "Warm White" },
+      "charcoal": { "role": "neutral", "displayName": "Premium Charcoal" },
+      "purple": { "role": "tertiary", "displayName": "AI Purple" },
+      "orange": { "role": "tertiary", "displayName": "Stamp Orange" }
+    },
+    "typographyMeta": {
+      "display-hero": { "displayName": "Hero", "purpose": "Homepage headline only." },
+      "display-section": { "displayName": "Section", "purpose": "Section and page headings." },
+      "body": { "displayName": "Body", "purpose": "Running text and controls." }
+    },
+    "shadows": [
+      { "name": "lift", "value": "0 18px 40px -24px rgba(23,37,84,0.45)", "purpose": "Hovered cards and dockets." },
+      { "name": "sheet", "value": "0 30px 60px -40px rgba(23,37,84,0.55)", "purpose": "Consultation form sheet." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "All state transitions and lifts." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "560px" },
+      { "name": "docket-stack", "value": "640px" },
+      { "name": "two-column", "value": "900px" },
+      { "name": "nav", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view.",
+      "html": "<button class=\"ds-btn\">Talk to DEJOIY</button>",
+      "css": ".ds-btn{background:#FFD23F;color:#172554;border:0;border-radius:999px;min-height:52px;padding:0 1.6rem;font:650 1rem/1 'Inter Variable',sans-serif;transition:transform .25s cubic-bezier(.22,1,.36,1)}.ds-btn:hover{background:#FFC61A;transform:translateY(-2px)}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text input on paper.",
+      "html": "<input class=\"ds-field\" placeholder=\"Work email\">",
+      "css": ".ds-field{background:#F6F1E2;color:#172554;border:0;border-radius:6px;min-height:50px;padding:.8rem 1rem;font:400 1rem 'Inter Variable',sans-serif}.ds-field:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px #172554}"
+    },
+    {
+      "name": "Docket",
+      "kind": "card",
+      "refersTo": "docket",
+      "description": "Signature service ticket with perforated stub.",
+      "html": "<a class=\"ds-docket\"><div class=\"b\"><strong>Customer Experience</strong><span>Support that feels like your brand.</span></div><div class=\"s\">DJS-CX</div></a>",
+      "css": ".ds-docket{display:grid;grid-template-columns:1fr 8rem;background:#FFF1BF;color:#172554;border-radius:8px;font-family:'Inter Variable',sans-serif}.ds-docket .b{padding:1.5rem;display:grid;gap:.4rem}.ds-docket strong{font:650 1.4rem 'Bricolage Grotesque Variable',sans-serif}.ds-docket .s{padding:1.5rem 1rem;border-left:2px dashed rgba(23,37,84,.32);font:700 1.3rem 'Bricolage Grotesque Variable',sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Service Docket",
+    "overview": "Every request has a reference, an owner, a status and a person behind it. Warm white desk, navy ink, brand colours as ticket stocks.",
+    "keyCharacteristics": ["Docket cards with perforated stubs", "Joy Orbit signature visual", "Tone steps instead of borders", "Yellow reserved for actions and the consultation band"],
+    "rules": [
+      { "name": "One ink", "body": "All text is navy on light grounds; no grey text.", "section": "colors" },
+      { "name": "Stocks carry regions", "body": "Colour appears as whole surfaces, not scattered accents.", "section": "colors" }
+    ],
+    "dos": ["Keep the original wordmark untouched", "Label illustrative content"],
+    "donts": ["No invented proof", "No gradients, glass or glow", "No eyebrow labels"]
+  }
+}

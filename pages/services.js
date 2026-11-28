@@ -6,16 +6,18 @@ export default function Services() {
   return (
     <>
       <PageIntro
-        eyebrow="Our services"
         title="The support behind your next stage of growth."
         description="Customer care, back-office support and specialist workflows. Explore the service that fits your business, then shape the delivery plan with us."
       />
-      <section className="section-wrap pb-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((s, i) => (
-            <ServiceCard key={s.slug} {...s} index={i} />
+      <section className="section-wrap pt-16 md:pt-24" aria-label="All services">
+        <ul className="docket-rack">
+          {services.map((s) => (
+            <li key={s.slug}>
+              <ServiceCard slug={s.slug} />
+            </li>
           ))}
-        </div>
+        </ul>
+        <div className="docket-rack-end" aria-hidden="true" />
       </section>
       <CallToAction />
     </>

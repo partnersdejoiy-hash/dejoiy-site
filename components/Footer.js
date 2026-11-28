@@ -4,7 +4,7 @@ const groups = [
   {
     title: "Company",
     links: [
-      ["About DEJOIY", "/about"],
+      ["About DEJOIY Solutions", "/about"],
       ["Our people", "/our-people"],
       ["Careers", "/careers"],
       ["Contact", "/contact"],
@@ -15,9 +15,9 @@ const groups = [
     links: [
       ["Services", "/services"],
       ["Industries", "/industries"],
+      ["Case studies", "/case-studies"],
       ["Resource library", "/resources"],
       ["Insights", "/insights"],
-      ["Delivery examples", "/case-studies"],
     ],
   },
   {
@@ -44,16 +44,16 @@ const external = (href) => href.startsWith("http");
 
 export default function Footer() {
   return (
-    <footer className="gz-footer">
+    <footer className="site-foot">
       <div className="section-wrap">
-        <div className="gz-footer-top">
+        <div className="foot-top">
           <div>
-            <Link href="/" aria-label="DEJOIY home" className="gz-footer-logo">
-              <img src="/brand/dejoiy-wordmark.svg" width="476" height="150" alt="DEJOIY" />
+            <Link href="/" aria-label="DEJOIY Solutions home" className="foot-brand">
+              <img src="/brand/dejoiy-wordmark.svg" width="476" height="150" alt="" />
             </Link>
-            <p className="gz-footer-about">
-              People-led service. Technology-enabled operations. Built around
-              your customers.
+            <p className="foot-about">
+              DEJOIY Solutions: people-led service and technology-enabled
+              operations, built around your customers.
             </p>
             <a className="gz-link" href="mailto:hello@corp.dejoiy.com">
               hello@corp.dejoiy.com
@@ -66,13 +66,11 @@ export default function Footer() {
                 {g.links.map(([label, href]) => (
                   <li key={href}>
                     {external(href) ? (
-                      <a className="gz-link" href={href} target="_blank" rel="noopener noreferrer">
+                      <a href={href} target="_blank" rel="noopener noreferrer">
                         {label}
                       </a>
                     ) : (
-                      <Link className="gz-link" href={href}>
-                        {label}
-                      </Link>
+                      <Link href={href}>{label}</Link>
                     )}
                   </li>
                 ))}
@@ -80,15 +78,18 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <div className="gz-footer-big" aria-hidden="true">
-          :D<span>ejoiy</span> <em>business</em>
-        </div>
-        <div className="gz-footer-bottom">
-          <span>© {new Date().getFullYear()} DEJOIY India Private Limited. All rights reserved.</span>
-          <nav aria-label="Legal" className="gz-footer-legal">
-            <a className="gz-link" href="https://www.dejoiy.co.in/terms">Terms</a>
-            <a className="gz-link" href="https://www.dejoiy.co.in/privacy">Privacy</a>
-            <a className="gz-link" href="https://www.dejoiy.co.in/legal#business">Business rules</a>
+        <p className="foot-name" aria-hidden="true">
+          DEJOIY <span>Solutions</span>
+        </p>
+        <div className="foot-bottom">
+          <span>
+            © {new Date().getFullYear()} DEJOIY India Private Limited. All
+            rights reserved.
+          </span>
+          <nav aria-label="Legal" className="foot-legal">
+            <a href="https://www.dejoiy.co.in/terms">Terms</a>
+            <a href="https://www.dejoiy.co.in/privacy">Privacy</a>
+            <a href="https://www.dejoiy.co.in/legal#business">Business rules</a>
           </nav>
         </div>
       </div>

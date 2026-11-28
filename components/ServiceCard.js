@@ -1,74 +1,58 @@
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Headphones,
-  Workflow,
-  BrainCircuit,
-  ShieldCheck,
-  ScanEye,
-  MessagesSquare,
-  Network,
-  FileCheck2,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { findService } from "../data/services";
-export default function ServiceCard({ slug, title, description, index = 0 }) {
+
+// Each service is printed on its own docket stock with a short reference code.
+const docket = {
+  "customer-experience": ["yellow", "CX"],
+  "back-office": ["sky", "BO"],
+  "ai-data-operations": ["purple", "AD"],
+  "trust-safety": ["mint", "TS"],
+  "content-moderation": ["yellow", "CM"],
+  "sales-support": ["mint", "SS"],
+  "ai-model-training": ["purple", "MT"],
+  "financial-compliance": ["sky", "FC"],
+};
+
+export default function ServiceCard({ slug, title }) {
   const service = findService(slug || title);
-  const reduced = useReducedMotion();
-  const Icon = [
-    Headphones,
-    Workflow,
-    BrainCircuit,
-    ShieldCheck,
-    ScanEye,
-    MessagesSquare,
-    Network,
-    FileCheck2,
-  ][index % 8];
+  if (!service) return null;
+  const [stock, code] = docket[service.slug] || ["white", "DS"];
   return (
-    <motion.div
-      initial={reduced ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ delay: (index % 4) * 0.05, duration: 0.45 }}
+    <Link
+      href={`/services/${service.slug}`}
+      className="docket"
+      data-stock={stock}
     >
-      <Link
-        href={`/services/${service?.slug || "customer-experience"}`}
-        className="service-tile group"
-        onPointerMove={(e) => {
-          if (reduced || e.pointerType !== "mouse") return;
-          const rect = e.currentTarget.getBoundingClientRect();
-          e.currentTarget.style.setProperty(
-            "--spot-x",
-            `${e.clientX - rect.left}px`,
-          );
-          e.currentTarget.style.setProperty(
-            "--spot-y",
-            `${e.clientY - rect.top}px`,
-          );
-        }}
-      >
-        <div className="flex justify-between items-center">
-          <span className="service-number">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <ArrowUpRight
-            size={20}
-            className="text-[#5a5a5a] group-hover:text-[#141414] transition-colors"
+      <div className="docket-body">
+        <div className="docket-photo">
+          <Image
+            src={service.image}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 88px, 120px"
           />
         </div>
-        <div className="service-symbol" aria-hidden="true">
-          <Icon size={32} strokeWidth={1.3} />
-          <span />
+        <div>
+          <h3>{service.title}</h3>
+          <p className="docket-short">{service.short}</p>
+          <p className="docket-desc">{service.description}</p>
+          <ul className="docket-tags" aria-label="Includes">
+            {service.tags?.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
         </div>
-        <h3 className="mt-5 text-xl font-semibold">{title}</h3>
-        <p className="mt-3 text-sm text-[#5a5a5a] leading-relaxed">
-          {description}
-        </p>
-        <span className="mt-7 inline-flex text-sm text-[#2f6bff]">
-          Explore service <span className="sr-only">: {title}</span>
+      </div>
+      <div className="docket-stub">
+        <span className="docket-ref">
+          Service ref <strong>DJS-{code}</strong>
         </span>
-      </Link>
-    </motion.div>
+        <span className="docket-go">
+          Explore <ArrowUpRight size={17} aria-hidden="true" />
+        </span>
+      </div>
+    </Link>
   );
 }

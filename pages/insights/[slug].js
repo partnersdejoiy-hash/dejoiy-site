@@ -25,7 +25,7 @@ export default function Article({ article }) {
           />
         </div>
         <div className="article-body">
-          <Link href="/insights" className="text-sm text-[#2f6bff]">
+          <Link href="/insights" className="text-sm text-ink">
             ← All insights
           </Link>
           {article.illustrative && (

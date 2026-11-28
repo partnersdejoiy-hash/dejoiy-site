@@ -2,8 +2,8 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 const meta = {
   "/": [
-    "BPO & Customer Experience",
-    "DEJOIY brings people-led customer support, back-office operations and AI-assisted workflows together.",
+    "Customer Experience & Business Operations",
+    "DEJOIY Solutions: people-led customer experience, back-office operations and AI-assisted workflows, delivered with clear ownership and quality review.",
   ],
   "/services": [
     "Our BPO Services",
@@ -14,7 +14,7 @@ const meta = {
     "Explore how DEJOIY approaches customer support and operations across retail, technology, healthcare and other sectors.",
   ],
   "/about": [
-    "About DEJOIY",
+    "About DEJOIY Solutions",
     "Meet the thinking behind DEJOIY: people-led service and technology-enabled business operations.",
   ],
   "/our-people": [
@@ -46,9 +46,9 @@ export default function SEO({ title, description, noindex = false }) {
   const router = useRouter();
   const fallback = meta[router.pathname] || [
     "Business Operations",
-    "People-led service and technology-enabled business operations from DEJOIY.",
+    "People-led service and technology-enabled business operations from DEJOIY Solutions.",
   ];
-  const t = `${title || fallback[0]} | DEJOIY`;
+  const t = `${title || fallback[0]} | DEJOIY Solutions`;
   const d = description || fallback[1];
   const canonical =
     "https://business.dejoiy.com" + router.asPath.split("?")[0].split("#")[0];
@@ -60,12 +60,13 @@ export default function SEO({ title, description, noindex = false }) {
       <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-      <meta name="theme-color" content="#fff6e8" />
+      <meta name="theme-color" content="#FFFDF5" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta property="og:title" content={t} key="og:title" />
       <meta property="og:description" content={d} key="og:description" />
       <meta property="og:url" content={canonical} key="og:url" />
       <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="DEJOIY Solutions" />
       <meta
         property="og:image"
         content="https://business.dejoiy.com/favicon.png"

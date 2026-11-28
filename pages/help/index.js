@@ -50,7 +50,7 @@ export default function Help() {
         <div className="help-hero-card">
           <div className="flex justify-between items-center">
             <span className="eyebrow">A little clarity goes a long way</span>
-            <FileCheck2 className="text-cyan-300" />
+            <FileCheck2 className="text-ink-300" />
           </div>
           <h2>
             Your next step,
@@ -94,7 +94,7 @@ export default function Help() {
               What brings you to DEJOIY?
             </h2>
           </div>
-          <p className="text-[#5a5a5a] max-w-sm">
+          <p className="text-ink-2 max-w-sm">
             Four clear paths. The right team.
             <br />
             Less searching, more moving forward.
@@ -121,7 +121,7 @@ export default function Help() {
               type="search"
             />
           </label>
-          <p className="text-xs text-[#5a5a5a] mt-3" aria-live="polite">
+          <p className="text-xs text-ink-2 mt-3" aria-live="polite">
             {faqs.length} matching topics
           </p>
         </div>

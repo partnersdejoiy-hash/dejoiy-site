@@ -1,4 +1,4 @@
-# DEJOIY business website
+# DEJOIY Solutions website
 
 Public BPO and customer experience website for `https://business.dejoiy.com`.
 Built with Next.js 14 Pages Router, React, Tailwind and Framer Motion.
@@ -70,10 +70,12 @@ on email delivery. `RESEND_BASE_URL` must not be set to a test server in product
 
 - MotionConfig respects reduced motion; looping visualisations use static
   alternatives and stop when outside the viewport.
-- Lenis and the custom cursor are limited to fine-pointer devices without a
-  reduced-motion preference. There is no mandatory intro-loader delay.
+- The homepage Joy Orbit (`components/JoyOrbit.js`) runs three.js only on
+  fine-pointer desktops without a reduced-motion preference, pauses off-screen,
+  and falls back to the same drawing as static SVG everywhere else.
+- Design system: `DESIGN.md` (tokens and rules) and `PRODUCT.md` (product truth).
 - Photos use `next/image`, responsive sizes and Sharp optimisation.
-- Inter is served locally. The logo and favicon are served unchanged.
+- Inter and Bricolage Grotesque are self-hosted (Fontsource). The logo and favicon are served unchanged.
 
 ## Deployment
 

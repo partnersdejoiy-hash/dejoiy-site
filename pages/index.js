@@ -1,142 +1,281 @@
 import Link from "next/link";
-import HelpRoutes from "../components/HelpRoutes";
-import HeroSection from "../components/HeroSection";
-import ExperienceStatement from "../components/ExperienceStatement";
+import Image from "next/image";
+import { ArrowUpRight, Check } from "lucide-react";
+import JoyOrbit from "../components/JoyOrbit";
 import ServiceCard from "../components/ServiceCard";
-import AIServicesViz from "../components/AIServicesViz";
 import WorkflowStory from "../components/WorkflowStory";
-import WorldPresence from "../components/WorldPresence";
-import EmployeeGrid from "../components/EmployeeGrid";
-import CallToAction from "../components/CallToAction";
-import InsightCard from "../components/InsightCard";
+import ContactForm from "../components/ContactForm";
 import { services } from "../data/services";
+import { industries } from "../data/industries";
 import { insights } from "../data/insights";
+
+const reasons = [
+  [
+    "Human-first service",
+    "Trained people handle the moments that need empathy and judgment, with clear ownership of every request.",
+  ],
+  [
+    "Operational discipline",
+    "Documented processes, agreed handoffs and escalation paths, so work does not fall between teams.",
+  ],
+  [
+    "Technology where it helps",
+    "Automation and AI support the work; human review stays in the plan wherever context matters.",
+  ],
+  [
+    "Quality you can review",
+    "Shared scorecards, sampling and regular calibration, reported in terms you agree up front.",
+  ],
+  [
+    "Room to grow",
+    "Start with one process or channel, prove it, then extend the operation as your needs change.",
+  ],
+  [
+    "Built around your customers",
+    "Your policies, tone and customer journeys shape the delivery, not a generic script.",
+  ],
+];
+
 export default function Home() {
+  const example = insights.find((a) => a.illustrative);
   return (
     <>
-      <HeroSection />
-      <div className="capability-strip">
-        <div className="section-wrap flex flex-wrap justify-between gap-5">
-          <span>BUILT AROUND YOUR BUSINESS</span>
-          <span>Customer care</span>
-          <span>Back-office support</span>
-          <span>Human-in-the-loop AI</span>
-          <span>Quality review</span>
-        </div>
-      </div>
-      <ExperienceStatement />
-      <section className="section-wrap section-space">
-        <div className="section-heading-row">
+      <section className="home-hero">
+        <div className="section-wrap home-hero-grid">
           <div>
-            <span className="badge mb-5">What we do</span>
-            <h2 className="section-title">
-              Your operations.
-              <br />
-              Our shared focus.
-            </h2>
+            <h1>
+              <span>Good business.</span>
+              <span>
+                Great <span className="joy">humans.</span>
+              </span>
+            </h1>
+            <p className="hero-sub">Your business deserves better operations.</p>
+            <p className="lede">
+              People-led. Technology-enabled. DEJOIY Solutions helps businesses
+              deliver exceptional customer experiences and smarter operational
+              outcomes.
+            </p>
+            <div className="hero-actions">
+              <Link href="#consultation" className="button-primary">
+                Talk to DEJOIY <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+              <Link href="#capabilities" className="button-secondary">
+                Explore our capabilities
+              </Link>
+            </div>
+            <ul className="hero-values" aria-label="How we work">
+              <li>Human-first</li>
+              <li>Clear ownership</li>
+              <li>Quality reviewed</li>
+              <li>AI with human judgment</li>
+            </ul>
           </div>
-          <p className="section-copy max-w-md">
-            Bring your customer journeys, everyday processes and specialist
-            workflows into a delivery model that works together.
+          <JoyOrbit />
+        </div>
+      </section>
+
+      <section id="capabilities" className="section-wrap section-space scroll-mt-28">
+        <div className="capabilities-head">
+          <h2 className="section-title">
+            Eight services.
+            <br />
+            One accountable partner.
+          </h2>
+          <p className="section-copy">
+            From the first customer conversation to the back-office work behind
+            it, every service runs with an owner, a playbook and a quality
+            review.
           </p>
         </div>
-        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          {services.map((s, i) => (
-            <ServiceCard key={s.slug} {...s} index={i} />
+        <ul className="docket-rack">
+          {services.map((s) => (
+            <li key={s.slug}>
+              <ServiceCard slug={s.slug} />
+            </li>
           ))}
-        </div>
+        </ul>
+        <div className="docket-rack-end" aria-hidden="true" />
       </section>
-      <WorkflowStory />
-      <section className="section-wrap section-space">
-        <span className="badge mb-5">Explore the workflow</span>
-        <h2 className="section-title">
-          Human expertise.
-          <br />
-          <span className="gradient-text">Intelligent connections.</span>
-        </h2>
-        <p className="section-copy mb-10">
-          Choose a capability to explore its workflow. These diagrams illustrate
-          the approach, rather than live operational data.
-        </p>
-        <AIServicesViz />
-      </section>
-      <section className="section-wrap section-space">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+
+      <section className="industries ink-field on-ink" aria-labelledby="industries-title">
+        <div className="section-wrap industries-grid">
           <div>
-            <span className="badge mb-5">Designed for your market</span>
-            <h2 className="section-title">
-              Connected teams.
-              <br />
-              Considered coverage.
+            <h2 id="industries-title" className="section-title">
+              Support shaped by your industry.
             </h2>
             <p className="section-copy">
-              Build support around your customers’ location, language and
-              working hours. Start with the regions that matter to your
-              business.
+              Every sector has its own policies, peaks and sensitive moments.
+              We build the workflow around yours.
             </p>
-            <div className="grid grid-cols-2 gap-4 mt-8">
-              {[
-                ["Clear ownership", "Defined handoffs and escalation paths."],
-                [
-                  "Quality controls",
-                  "Shared scorecards and regular calibration.",
-                ],
-              ].map(([t, d]) => (
-                <div className="glass rounded-2xl p-5" key={t}>
-                  <h3 className="font-semibold text-sm">{t}</h3>
-                  <p className="text-sm text-[#5a5a5a] mt-2">{d}</p>
-                </div>
-              ))}
-            </div>
+            <p className="industries-note">
+              <Link href="/industries" className="text-link">
+                See how we work by industry
+              </Link>
+            </p>
           </div>
-          <WorldPresence />
+          <ul className="industry-list">
+            {industries.map((ind) => (
+              <li key={ind.title}>
+                <Link href="/industries">
+                  <span className="industry-thumb">
+                    <Image src={ind.image} alt="" fill sizes="68px" />
+                  </span>
+                  <span>
+                    <strong>{ind.title}</strong>
+                    <small>{ind.short}</small>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-      <section className="section-wrap section-space">
-        <div className="section-heading-row">
+
+      <WorkflowStory />
+
+      <section className="section-wrap section-space" aria-labelledby="why-title">
+        <div className="why-grid">
+          <figure className="why-photo m-0">
+            <Image
+              src="/services/back-office.jpg"
+              alt="An operations specialist reviewing records across two screens"
+              fill
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
+            <figcaption>Careful work, reviewed twice</figcaption>
+          </figure>
           <div>
-            <span className="badge mb-5">People make the difference</span>
-            <h2 className="section-title">
-              Built by people.
-              <br />
-              For people.
+            <h2 id="why-title" className="section-title">
+              Why businesses choose DEJOIY.
             </h2>
+            <p className="section-copy">
+              Good operations are mostly invisible: the right person, the right
+              information and a clear next step, every time.
+            </p>
+            <ul className="why-list">
+              {reasons.map(([title, text]) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <Link href="/our-people" className="button-secondary">
-            Meet our people ↗
-          </Link>
         </div>
-        <EmployeeGrid />
       </section>
-      <section className="section-wrap section-space">
-        <div className="section-heading-row">
+
+      {example && (
+        <section className="section-wrap section-space" aria-labelledby="case-title">
+          <div className="section-heading-row">
+            <h2 id="case-title" className="section-title">
+              Case studies, one file at a time.
+            </h2>
+            <p className="section-copy">
+              Verified client results will be published here only with
+              approval. Until then, this example shows how we plan and measure
+              a delivery.
+            </p>
+          </div>
+          <article className="case-file">
+            <div className="case-file-media">
+              <Image
+                src={example.image}
+                alt="A warehouse team sorting orders and returns"
+                fill
+                sizes="(max-width: 900px) 100vw, 40vw"
+              />
+            </div>
+            <div className="case-file-body">
+              <span className="case-flag">Illustrative example, not a client engagement</span>
+              <h3>{example.title}</h3>
+              <dl className="case-fields">
+                <div>
+                  <dt>Challenge</dt>
+                  <dd>
+                    Order-status, return and refund queries arrive through
+                    separate channels and customers repeat themselves.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Approach</dt>
+                  <dd>
+                    Group contacts by reason, map order and return policies,
+                    agree handoffs, then pilot with a small team.
+                  </dd>
+                </div>
+                <div>
+                  <dt>What we measure</dt>
+                  <dd>
+                    Repeat contacts, resolution time and quality against a
+                    baseline agreed before launch.
+                  </dd>
+                </div>
+              </dl>
+              <Link href={`/insights/${example.slug}`} className="button-secondary">
+                Read the full example <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
+        </section>
+      )}
+
+      <section id="consultation" className="consult scroll-mt-20" aria-labelledby="consult-title">
+        <div className="section-wrap consult-grid">
           <div>
-            <span className="badge mb-5">Ideas for better operations</span>
-            <h2 className="section-title">A closer look at the work.</h2>
+            <h2 id="consult-title">Talk to DEJOIY.</h2>
+            <p className="lede">
+              Tell us about the customers you serve and the work you want to
+              improve. A member of our team will reply to discuss the right
+              approach.
+            </p>
+            <ul className="consult-points">
+              {[
+                "A conversation about your goals, not a sales script",
+                "A suggested scope you can start small with",
+                "Clear next steps, owners and measures",
+              ].map((p) => (
+                <li key={p}>
+                  <Check size={20} aria-hidden="true" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <p className="consult-mail">
+              Prefer email?{" "}
+              <a className="text-link" href="mailto:hello@corp.dejoiy.com">
+                hello@corp.dejoiy.com
+              </a>
+            </p>
           </div>
-          <Link href="/insights" className="button-secondary">
-            Explore insights ↗
-          </Link>
-        </div>
-        <div className="grid md:grid-cols-3 gap-5">
-          {insights.slice(0, 3).map((a, i) => (
-            <InsightCard key={a.slug} {...a} index={i} />
-          ))}
+          <div className="consult-form">
+            <div className="consult-form-head">
+              <h3>Business enquiry</h3>
+            </div>
+            <ContactForm />
+          </div>
         </div>
       </section>
-      <section className="section-wrap section-space">
-        <div className="section-heading-row">
-          <div>
-            <span className="badge mb-5">Here to help</span>
-            <h2 className="section-title">The right place to start.</h2>
-          </div>
-          <Link href="/help" className="button-secondary">
-            Help & Documents ↗
-          </Link>
+
+      <section className="also" aria-labelledby="also-title">
+        <div className="section-wrap also-grid">
+          <h2 id="also-title">Here for something else?</h2>
+          <ul className="also-links">
+            {[
+              ["Careers", "Explore roles and apply", "/careers"],
+              ["Employee documents", "Letters and records", "/employee-documents"],
+              ["Verification", "Confirm employment", "/employee-verification"],
+              ["Help & Docs", "Answers and guides", "/help"],
+            ].map(([t, d, href]) => (
+              <li key={href}>
+                <Link href={href}>
+                  <strong>{t}</strong>
+                  <span>{d}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <HelpRoutes compact />
       </section>
-      <CallToAction />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PageIntro from "../components/PageIntro";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Linkedin, ArrowRight } from "lucide-react";
@@ -62,65 +63,12 @@ const people = [
 
 export default function OurPeoplePage() {
   return (
-    <div className="min-h-screen">
-      <div className="relative py-28 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div
-            className="orb orb-1"
-            style={{ top: "-200px", left: "-100px", opacity: 0.35 }}
-          />
-          <div
-            className="orb orb-2"
-            style={{ top: "-100px", right: "-80px", opacity: 0.28 }}
-          />
-        </div>
-        <div className="section-wrap relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl"
-          >
-            <span className="badge mb-5 inline-flex">Our People</span>
-            <h1
-              className="text-[clamp(2.4rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight"
-              style={{ color: "#141414" }}
-            >
-              The team powering
-              <br />
-              <span className="gradient-text">premium execution</span>
-            </h1>
-            <p
-              className="mt-6 max-w-xl text-base md:text-lg leading-relaxed"
-              style={{ color: "#6b6b6b" }}
-            >
-              DEJOIY combines operational rigor, service excellence and AI-first
-              thinking through a team built for modern enterprise delivery.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {[
-                "Operations Leaders",
-                "AI Specialists",
-                "Client Success Experts",
-              ].map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full px-4 py-2 text-[12.5px]"
-                  style={{
-                    border: "1px solid rgba(20, 20, 20, 0.46)",
-                    background: "rgba(20, 20, 20, 0.042)",
-                    color: "#3f3f3f",
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      <div className="section-wrap pb-24">
+    <>
+      <PageIntro
+        title="The people behind DEJOIY Solutions."
+        description="Operations, service and technology people who care about getting the details right for your customers."
+      />
+      <div className="section-wrap pt-16 md:pt-24 pb-24">
         <section>
           <motion.div
             initial={{ opacity: 0, y: 24, filter: "blur(3px)" }}
@@ -133,13 +81,13 @@ export default function OurPeoplePage() {
             </div>
             <h2
               className="text-[clamp(1.8rem,4vw,3rem)] font-bold leading-tight tracking-tight"
-              style={{ color: "#141414" }}
+              style={{ color: "#172554" }}
             >
               Meet the people behind DEJOIY
             </h2>
             <p
               className="mt-4 text-[15px] md:text-base leading-relaxed"
-              style={{ color: "#6b6b6b" }}
+              style={{ color: "#55608A" }}
             >
               A modern workforce built around empathy, precision, security and
               execution quality.
@@ -157,22 +105,7 @@ export default function OurPeoplePage() {
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 whileHover={{ y: -8 }}
-                className="group relative overflow-hidden rounded-3xl min-h-[380px] cursor-pointer"
-                style={{
-                  border: "1px solid rgba(20, 20, 20, 0.4)",
-                  boxShadow: "0 8px 32px rgba(20, 20, 20, 0.12)",
-                  transition: "border-color 0.4s ease, box-shadow 0.4s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(124,58,237,0.4)";
-                  e.currentTarget.style.boxShadow =
-                    "0 20px 60px rgba(0,0,0,0.55), 0 0 50px rgba(124,58,237,0.12)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
-                  e.currentTarget.style.boxShadow =
-                    "0 8px 32px rgba(0,0,0,0.4)";
-                }}
+                className="group relative overflow-hidden rounded-lg min-h-[380px] bg-paper-2"
               >
                 <Image
                   fill
@@ -189,24 +122,24 @@ export default function OurPeoplePage() {
                       : {}
                   }
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#fff6e8] via-[#fff6e8]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/30 to-transparent" />
                 <div className="absolute inset-0 flex flex-col justify-end p-5">
                   <div>
                     <h3
                       className="text-[15px] font-semibold leading-snug"
-                      style={{ color: "#141414" }}
+                      style={{ color: "#172554" }}
                     >
                       {person.name}
                     </h3>
                     <p
                       className="text-[11.5px] font-medium mt-0.5"
-                      style={{ color: "#d1157a" }}
+                      style={{ color: "#7C3AED" }}
                     >
                       {person.role}
                     </p>
                     <p
                       className="mt-2.5 text-[12px] leading-relaxed italic"
-                      style={{ color: "#6b6b6b" }}
+                      style={{ color: "#55608A" }}
                     >
                       "{person.quote}"
                     </p>
@@ -218,25 +151,18 @@ export default function OurPeoplePage() {
         </section>
 
         <section className="mt-20">
-          <div className="relative overflow-hidden rounded-3xl p-10 md:p-14 cta-block">
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(47, 107, 255, 0.14) 0%, transparent 50%, rgba(212, 255, 58, 0.1) 100%)",
-              }}
-            />
+          <div className="relative overflow-hidden rounded-lg p-10 md:p-14 bg-mint-soft">
             <div className="relative max-w-3xl">
               <span className="badge mb-5 inline-flex">Growing Team</span>
               <h2
                 className="text-2xl md:text-4xl font-bold leading-tight"
-                style={{ color: "#141414" }}
+                style={{ color: "#172554" }}
               >
                 We're thrilled to welcome more people to this wall
               </h2>
               <p
                 className="mt-4 text-sm md:text-base leading-relaxed max-w-2xl"
-                style={{ color: "#6b6b6b" }}
+                style={{ color: "#55608A" }}
               >
                 The people you see here are shaping DEJOIY today — and we're
                 excited to welcome many more innovators, builders and dreamers
@@ -256,6 +182,6 @@ export default function OurPeoplePage() {
           </div>
         </section>
       </div>
-    </div>
+    </>
   );
 }

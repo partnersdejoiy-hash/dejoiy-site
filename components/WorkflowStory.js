@@ -1,84 +1,53 @@
-import { useRef } from "react";
-import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
-import { MessageSquare, Route, Headphones, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 const steps = [
   [
-    "Understand",
+    "Discover",
     "Start with your customers",
-    "Map contact reasons, business goals and the moments that need a human touch.",
-    MessageSquare,
+    "We map contact reasons, business goals and the moments that need a human touch.",
   ],
   [
     "Design",
     "Give every request a clear path",
-    "Define channels, ownership and escalation rules before the first handoff.",
-    Route,
+    "Channels, ownership and escalation rules are agreed before the first handoff.",
   ],
   [
     "Deliver",
     "Equip people to do their best work",
-    "Bring playbooks, training and approved tools into one consistent workflow.",
-    Headphones,
+    "Playbooks, training and approved tools come together in one consistent workflow.",
   ],
   [
     "Improve",
     "Close the loop with quality",
-    "Review interactions, learn from exceptions and turn feedback into better service.",
-    ShieldCheck,
+    "We review interactions, learn from exceptions and turn feedback into better service.",
   ],
 ];
-export default function WorkflowStory() {
-  const ref = useRef(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start .8", "end .6"],
-  });
-  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 25 });
+export default function WorkflowStory({ id = "approach" }) {
   return (
-    <section ref={ref} className="section-wrap section-space">
-      <div className="workflow-layout">
-        <div className="workflow-heading">
-          <span className="badge mb-5">The DEJOIY approach</span>
-          <h2 className="section-title">
-            Great service is a system.
-            <br />
-            <span className="gradient-text">We connect the pieces.</span>
-          </h2>
-          <p className="section-copy">
-            From the first enquiry to the final quality review, every step
-            should have a purpose and an owner.
-          </p>
-        </div>
-        <div className="workflow-steps">
-          <div className="workflow-track" aria-hidden="true">
-            <motion.div
-              style={{ scaleY: reduced ? 1 : progress, transformOrigin: "top" }}
-            />
-          </div>
-          {steps.map(([name, title, description, Icon], i) => (
-            <motion.article
-              key={name}
-              className="workflow-step"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.45 }}
-            >
-              <span className="workflow-node">
-                <Icon size={18} />
-              </span>
-              <span className="eyebrow">
-                0{i + 1} / {name}
-              </span>
-              <h3 className="text-xl font-semibold mt-3">{title}</h3>
-              <p className="text-[#5a5a5a] text-sm leading-relaxed mt-3">
-                {description}
-              </p>
-            </motion.article>
-          ))}
-        </div>
+    <section id={id} className="section-wrap section-space">
+      <div className="route-head">
+        <h2 className="section-title">How DEJOIY works.</h2>
+        <p className="section-copy">
+          Every engagement follows the same route, from the first conversation
+          to the quality review that shapes what happens next.
+        </p>
       </div>
+      <ol className="route">
+        {steps.map(([stage, title, description]) => (
+          <li key={stage} className="route-stage">
+            <span className="route-stamp" aria-hidden="true">
+              {stage}
+            </span>
+            <h3>
+              <span className="sr-only">{stage}: </span>
+              {title}
+            </h3>
+            <p>{description}</p>
+            <span className="route-arrow" aria-hidden="true">
+              <ArrowRight size={15} />
+            </span>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

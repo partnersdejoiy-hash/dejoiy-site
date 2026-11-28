@@ -7,18 +7,29 @@ import ScrollProgress from "./ScrollProgress";
 const links = [
   ["Services", "/services"],
   ["Industries", "/industries"],
+  ["Case studies", "/case-studies"],
   ["About", "/about"],
-  ["Resources", "/resources"],
   ["Careers", "/careers"],
   ["Help & Docs", "/help"],
 ];
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
   const toggle = useRef(null);
+  const current = (href) =>
+    router.asPath === href || router.asPath.startsWith(href + "/")
+      ? "page"
+      : undefined;
   useEffect(() => {
     setOpen(false);
   }, [router.asPath]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     const close = (e) => {
       if (e.key === "Escape" && open) {
@@ -34,23 +45,19 @@ export default function Header() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <header className="site-header">
+      <header className="site-header" data-scrolled={scrolled || open}>
         <ScrollProgress />
         <div className="section-wrap header-row">
           <Brand />
           <nav aria-label="Main navigation" className="desktop-nav">
             {links.map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={router.asPath === href ? "page" : undefined}
-              >
+              <Link key={href} href={href} aria-current={current(href)}>
                 {label}
               </Link>
             ))}
           </nav>
           <Link href="/contact" className="button-primary header-cta">
-            Let’s talk <ArrowUpRight size={16} />
+            Talk to DEJOIY <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
           <button
             ref={toggle}
@@ -60,7 +67,7 @@ export default function Header() {
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen(!open)}
           >
-            {open ? <X /> : <Menu />}
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
         <nav
@@ -70,20 +77,16 @@ export default function Header() {
           hidden={!open}
         >
           {links.map(([label, href]) => (
-            <Link
-              href={href}
-              key={href}
-              aria-current={router.asPath === href ? "page" : undefined}
-            >
+            <Link href={href} key={href} aria-current={current(href)}>
               {label}
               <span aria-hidden="true">→</span>
             </Link>
           ))}
-          <div className="gz-mnav-ctas">
-            <Link href="/contact" className="gz-chip gz-chip-lime">
-              Talk to our team
+          <div className="mobile-nav-ctas">
+            <Link href="/contact" className="button-primary">
+              Talk to DEJOIY
             </Link>
-            <a href="https://dejoiy.co.in" className="gz-chip gz-chip-white">
+            <a href="https://www.dejoiy.co.in" className="button-secondary">
               dejoiy.co.in
             </a>
           </div>

@@ -28,7 +28,7 @@ export default class ErrorBoundary extends Component {
             alignItems: "center",
             justifyContent: "center",
             background: "#ffffff",
-            color: "#141414",
+            color: "#172554",
             fontFamily: "Inter, sans-serif",
             padding: "2rem",
             textAlign: "center",
@@ -36,10 +36,10 @@ export default class ErrorBoundary extends Component {
           }}
         >
           <div style={{ fontSize: "2rem" }}>⚠</div>
-          <h2 style={{ fontSize: "1.1rem", fontWeight: 600, color: "#141414" }}>
+          <h2 style={{ fontSize: "1.1rem", fontWeight: 600, color: "#172554" }}>
             Something went wrong
           </h2>
-          <p style={{ fontSize: "0.85rem", color: "#6b6b6b", maxWidth: "420px" }}>
+          <p style={{ fontSize: "0.85rem", color: "#55608A", maxWidth: "420px" }}>
             {this.state.error?.message || "An unexpected error occurred."}
           </p>
           <button
@@ -51,9 +51,9 @@ export default class ErrorBoundary extends Component {
               marginTop: "1rem",
               padding: "0.5rem 1.5rem",
               borderRadius: "9999px",
-              background: "rgba(255, 79, 163, 0.15)",
-              border: "1px solid rgba(255, 79, 163, 0.5)",
-              color: "#d1157a",
+              background: "rgba(249, 115, 22, 0.15)",
+              border: "1px solid rgba(249, 115, 22, 0.5)",
+              color: "#7C3AED",
               fontSize: "0.8rem",
               cursor: "pointer"
             }}

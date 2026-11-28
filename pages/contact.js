@@ -1,177 +1,74 @@
-import { motion } from "framer-motion";
 import Link from "next/link";
+import { Mail, MapPin, Clock, Check } from "lucide-react";
+import PageIntro from "../components/PageIntro";
 import ContactForm from "../components/ContactForm";
-import { Mail, MapPin, Clock } from "lucide-react";
 
 const contactDetails = [
-  {
-    icon: <Mail size={16} />,
-    label: "Business email",
-    value: "hello@corp.dejoiy.com",
-    href: "mailto:hello@corp.dejoiy.com",
-  },
-  {
-    icon: <MapPin size={16} />,
-    label: "Headquarters",
-    value: "Delhi, India",
-    href: null,
-  },
-  {
-    icon: <Clock size={16} />,
-    label: "Office hours",
-    value: "Mon – Fri, 9am – 6pm IST",
-    href: null,
-  },
+  { Icon: Mail, label: "Business email", value: "hello@corp.dejoiy.com", href: "mailto:hello@corp.dejoiy.com" },
+  { Icon: MapPin, label: "Headquarters", value: "New Delhi, India" },
+  { Icon: Clock, label: "Office hours", value: "Mon – Fri, 9am – 6pm IST" },
 ];
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen">
-      <div className="relative py-28 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div
-            className="orb orb-1"
-            style={{ top: "-200px", left: "-100px", opacity: 0.35 }}
-          />
-          <div
-            className="orb orb-2"
-            style={{ top: "-100px", right: "-80px", opacity: 0.28 }}
-          />
-        </div>
-        <div className="section-wrap relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl"
-          >
-            <span className="badge mb-5 inline-flex">Contact</span>
-            <h1
-              className="text-[clamp(2.4rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight"
-              style={{ color: "#141414" }}
-            >
-              Let's build your next
-              <br />
-              <span className="gradient-text">operating advantage</span>
-            </h1>
-            <p
-              className="mt-5 text-base leading-relaxed max-w-xl"
-              style={{ color: "#141414" }}
-            >
-              Tell us about your goals and DEJOIY will design the right support,
-              AI operations or back-office solution.
-            </p>
-          </motion.div>
-        </div>
-      </div>
-
-      <div className="section-wrap pb-24">
-        <div className="mb-8 p-5 border border-black/20 rounded-2xl text-sm text-[#3f3f3f]">
+    <>
+      <PageIntro
+        title="Talk to DEJOIY Solutions."
+        description="Tell us about your goals and we’ll work out the right support, AI operations or back-office approach with you."
+      />
+      <div className="section-wrap pt-12 md:pt-20 pb-24">
+        <p className="mb-10 text-ink-2">
           Looking for careers or employee documents?{" "}
-          <Link href="/help" className="text-[#2f6bff] underline">
-            Find the right support team ↗
+          <Link href="/help" className="text-link">
+            Find the right support team
           </Link>
-        </div>
-        <div className="grid gap-10 lg:grid-cols-12">
-          <motion.div
-            className="lg:col-span-4 space-y-5"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="glass-card rounded-3xl p-6 space-y-5">
-              {contactDetails.map((detail) => (
-                <div key={detail.label} className="flex items-start gap-3.5">
-                  <div
-                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
-                    style={{
-                      background: "rgba(47, 107, 255, 0.15)",
-                      border: "1px solid rgba(47, 107, 255, 0.5)",
-                      color: "#2f6bff",
-                    }}
-                  >
-                    {detail.icon}
-                  </div>
-                  <div>
-                    <div
-                      className="text-[11px] font-medium uppercase tracking-wider mb-1"
-                      style={{ color: "#141414" }}
-                    >
-                      {detail.label}
-                    </div>
-                    {detail.href ? (
-                      <a
-                        href={detail.href}
-                        className="text-sm font-medium transition-colors"
-                        style={{ color: "#141414" }}
-                      >
-                        {detail.value}
+        </p>
+        <div className="grid gap-10 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-4 space-y-8">
+            <ul className="space-y-5 list-none p-0 m-0">
+              {contactDetails.map(({ Icon, label, value, href }) => (
+                <li key={label} className="flex items-start gap-4">
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow-soft text-ink">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-ink-3">{label}</span>
+                    {href ? (
+                      <a href={href} className="text-link">
+                        {value}
                       </a>
                     ) : (
-                      <div
-                        className="text-sm font-medium"
-                        style={{ color: "#141414" }}
-                      >
-                        {detail.value}
-                      </div>
+                      <span className="font-semibold">{value}</span>
                     )}
-                  </div>
-                </div>
+                  </span>
+                </li>
               ))}
-            </div>
-
-            <div className="glass-card rounded-3xl p-6">
-              <div
-                className="text-[11px] font-semibold uppercase tracking-wider mb-4"
-                style={{ color: "#141414" }}
-              >
-                What to expect
-              </div>
-              <div className="space-y-3">
+            </ul>
+            <div className="rounded-lg bg-paper-2 p-6">
+              <h2 className="text-xl font-semibold m-0">What happens next</h2>
+              <ul className="mt-4 space-y-3 list-none p-0">
                 {[
-                  "Review by the relevant team",
-                  "No-obligation consultation",
-                  "Tailored solution recommendation",
-                  "Clear implementation timeline",
-                ].map((item, i) => (
-                  <div
-                    key={i}
-                    className="flex items-start gap-2.5 text-[13px]"
-                    style={{ color: "#141414" }}
-                  >
-                    <div
-                      className="mt-1.5 h-1.5 w-1.5 rounded-full shrink-0"
-                      style={{
-                        background: "linear-gradient(135deg, #ff4fa3, #2f6bff)",
-                      }}
-                    />
+                  "The relevant team reviews your enquiry",
+                  "A no-obligation conversation about your goals",
+                  "A suggested scope and approach",
+                  "Clear next steps and timeline",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-ink-2">
+                    <Check size={18} className="mt-1 shrink-0 text-ink" aria-hidden="true" />
                     {item}
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-          </motion.div>
-
-          <motion.div
-            className="lg:col-span-8"
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="glass-card rounded-3xl p-8">
-              <h2
-                className="text-[17px] font-semibold mb-6"
-                style={{ color: "#141414" }}
-              >
-                Send us a message
-              </h2>
-              <ContactForm buttonText="Send message" />
+          </div>
+          <div className="lg:col-span-8 consult-form">
+            <div className="consult-form-head">
+              <h2 className="text-2xl font-semibold m-0">Send us a message</h2>
             </div>
-          </motion.div>
+            <ContactForm />
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
