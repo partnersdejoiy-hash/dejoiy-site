@@ -93,23 +93,39 @@ export default function JoyOrbit() {
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let disposed = false;
     let cleanup = () => {};
-    // three.js loads only when the orbit is about to scroll into view.
+    // three.js loads once the visitor has interacted (scroll, touch, mouse,
+    // key) and the orbit is near the screen, so it never slows the first paint.
+    const events = ["scroll", "pointerdown", "pointermove", "touchstart", "keydown", "wheel"];
+    let nearScreen = false;
+    let interacted = false;
+    let started = false;
+    const start = () => {
+      if (started || disposed || !nearScreen || !interacted) return;
+      started = true;
+      near.disconnect();
+      Promise.all([import("three"), import("three/examples/jsm/environments/RoomEnvironment.js")])
+        .then(([THREE, { RoomEnvironment }]) => {
+          if (disposed) return;
+          const api = mountScene(THREE, RoomEnvironment, el, labels.current, coreLabel.current, {
+            onReady: () => setLive(true),
+            onPick: (i) => choose(i, true),
+          });
+          api.select(activeRef.current, false);
+          scene.current = api;
+          cleanup = api.dispose;
+        })
+        .catch(() => {});
+    };
+    const onFirst = () => {
+      interacted = true;
+      events.forEach((ev) => window.removeEventListener(ev, onFirst));
+      start();
+    };
+    events.forEach((ev) => window.addEventListener(ev, onFirst, { passive: true }));
     const near = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        near.disconnect();
-        Promise.all([import("three"), import("three/examples/jsm/environments/RoomEnvironment.js")])
-          .then(([THREE, { RoomEnvironment }]) => {
-            if (disposed) return;
-            const api = mountScene(THREE, RoomEnvironment, el, labels.current, coreLabel.current, {
-              onReady: () => setLive(true),
-              onPick: (i) => choose(i, true),
-            });
-            api.select(activeRef.current, false);
-            scene.current = api;
-            cleanup = api.dispose;
-          })
-          .catch(() => {});
+        nearScreen = entry.isIntersecting;
+        start();
       },
       { rootMargin: "200px" },
     );
@@ -117,6 +133,7 @@ export default function JoyOrbit() {
     return () => {
       disposed = true;
       near.disconnect();
+      events.forEach((ev) => window.removeEventListener(ev, onFirst));
       cleanup();
       scene.current = null;
     };
