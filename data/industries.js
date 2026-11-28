@@ -1,3 +1,4 @@
+import { photos } from "./media";
 // Industry content describes how DEJOIY Solutions approaches each sector.
 // It claims no clients or results. Only Insurance names a workflow the team
 // runs today (confirmed by the owner); keep it free of client names.
@@ -5,7 +6,8 @@ export const industries = [
   {
     slug: "retail-ecommerce",
     title: "Retail & eCommerce",
-    image: "/industries/retail.jpg",
+    image: photos.retail.src,
+    photo: "retail",
     stock: "yellow",
     short: "Orders, returns and refunds",
     description:
@@ -32,7 +34,8 @@ export const industries = [
   {
     slug: "financial-services",
     title: "Financial Services",
-    image: "/industries/financial.jpg",
+    image: photos.finsvc.src,
+    photo: "finsvc",
     stock: "sky",
     short: "Verification and compliance",
     description:
@@ -59,7 +62,8 @@ export const industries = [
   {
     slug: "insurance",
     title: "Insurance",
-    image: null,
+    image: photos.ins.src,
+    photo: "ins",
     stock: "mint",
     short: "Renewals and customer retention",
     description:
@@ -88,7 +92,8 @@ export const industries = [
   {
     slug: "technology",
     title: "Technology",
-    image: "/industries/technology.jpg",
+    image: photos.tech.src,
+    photo: "tech",
     stock: "purple",
     short: "Platform and product support",
     description:
@@ -115,7 +120,8 @@ export const industries = [
   {
     slug: "healthcare",
     title: "Healthcare",
-    image: "/industries/healthcare.jpg",
+    image: photos.health.src,
+    photo: "health",
     stock: "sky",
     short: "Careful, structured support",
     description:
@@ -142,7 +148,8 @@ export const industries = [
   {
     slug: "travel-logistics",
     title: "Travel & Logistics",
-    image: "/industries/travel.jpg",
+    image: photos.travel.src,
+    photo: "travel",
     stock: "yellow",
     short: "Bookings and coordination",
     description:
@@ -169,7 +176,8 @@ export const industries = [
   {
     slug: "social-media",
     title: "Social Media",
-    image: "/industries/social-media.jpg",
+    image: photos.social.src,
+    photo: "social",
     stock: "purple",
     short: "Moderation and creators",
     description: "Content operations, moderation and creator ecosystem support.",
@@ -195,7 +203,8 @@ export const industries = [
   {
     slug: "gaming",
     title: "Gaming",
-    image: "/industries/gaming.jpg",
+    image: photos.gaming.src,
+    photo: "gaming",
     stock: "mint",
     short: "Player support, always on",
     description:
@@ -222,7 +231,8 @@ export const industries = [
   {
     slug: "education",
     title: "Education",
-    image: "/industries/education.jpg",
+    image: photos.edu.src,
+    photo: "edu",
     stock: "yellow",
     short: "Learners and enrolment",
     description:

@@ -3,6 +3,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import SEO from "../../components/SEO";
 import ApplicationForm from "../../components/ApplicationForm";
 import { jobs } from "../../data/jobs";
+import Backdrop from "../../components/Backdrop";
 const general = {
   slug: "general-interest",
   title: "General application",
@@ -17,7 +18,8 @@ export default function Role({ job }) {
   return (
     <>
       <SEO title={job.title + " — Careers"} description={job.description} />
-      <section className="stage-hero" data-stock="mint">
+      <section className="stage-hero" data-stock="mint" data-cinema>
+        <Backdrop photo="careers" priority />
         <div className="section-wrap">
           <Link href="/careers#roles" className="stage-kicker-link">
             <ArrowLeft size={16} aria-hidden="true" /> All roles

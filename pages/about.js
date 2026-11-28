@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import WorkflowStory from "../components/WorkflowStory";
 import CallToAction from "../components/CallToAction";
+import Backdrop from "../components/Backdrop";
 
 const principles = [
   [
@@ -35,7 +36,8 @@ const network = [
 export default function About() {
   return (
     <>
-      <section className="stage-hero" data-stock="yellow">
+      <section className="stage-hero" data-stock="yellow" data-cinema>
+        <Backdrop photo="delhi" priority />
         <div className="section-wrap stage-hero-grid">
           <div>
             <h1>
@@ -52,16 +54,6 @@ export default function About() {
               context and tools to deliver better service.
             </p>
           </div>
-          <figure className="why-photo m-0" style={{ aspectRatio: "4 / 4.4" }}>
-            <Image
-              src="/services/customer-experience.jpg"
-              alt="Support specialists with headsets working together"
-              fill
-              priority
-              sizes="(max-width: 900px) 100vw, 40vw"
-            />
-            <figcaption>Human connection at the heart of the work</figcaption>
-          </figure>
         </div>
       </section>
 

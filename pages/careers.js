@@ -2,11 +2,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import JobListings from "../components/JobListings";
+import Backdrop from "../components/Backdrop";
 
 export default function Careers() {
   return (
     <>
-      <section className="stage-hero" data-stock="mint">
+      <section className="stage-hero" data-stock="mint" data-cinema>
+        <Backdrop photo="careers" priority />
         <div className="section-wrap stage-hero-grid">
           <div>
             <h1>
@@ -28,15 +30,6 @@ export default function Careers() {
               </Link>
             </div>
           </div>
-          <figure className="why-photo m-0" style={{ aspectRatio: "1 / 1" }}>
-            <Image
-              src="/brand/careers-hero.jpg"
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 900px) 100vw, 40vw"
-            />
-          </figure>
         </div>
       </section>
 

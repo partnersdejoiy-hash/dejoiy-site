@@ -3,11 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import CallToAction from "../components/CallToAction";
 import { industries } from "../data/industries";
+import Backdrop from "../components/Backdrop";
 
 export default function IndustriesPage() {
   return (
     <>
-      <section className="stage-hero" data-stock="sky">
+      <section className="stage-hero" data-stock="sky" data-cinema>
+        <Backdrop photo="meet" priority />
         <div className="section-wrap">
           <h1>
             Your industry.

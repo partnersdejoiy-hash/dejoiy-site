@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { mediaCredits } from "../data/media";
 
 const groups = [
   {
@@ -79,6 +80,14 @@ export default function Footer() {
             </div>
           ))}
         </div>
+        <p className="foot-credits">
+          Photographs and video are licensed stock from{" "}
+          <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">
+            Pexels
+          </a>{" "}
+          by {mediaCredits.join(", ")}. They show the kind of work we do, not
+          DEJOIY staff, offices or clients.
+        </p>
         <p className="foot-name" aria-hidden="true">
           DEJOIY <span>Solutions</span>
         </p>

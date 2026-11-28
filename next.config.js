@@ -1,7 +1,11 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
   reactStrictMode: true,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Licensed Pexels stock (see data/media.js), optimised and cached by Next.
+    remotePatterns: [{ protocol: "https", hostname: "images.pexels.com" }],
+  },
   async redirects() {
     return [
       // The site moved from business.dejoiy.com; keep every old link working.

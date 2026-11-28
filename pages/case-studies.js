@@ -2,11 +2,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import CaseFile from "../components/CaseFile";
 import CallToAction from "../components/CallToAction";
+import Backdrop from "../components/Backdrop";
 
 export default function CaseStudies() {
   return (
     <>
-      <section className="stage-hero" data-stock="purple">
+      <section className="stage-hero" data-stock="purple" data-cinema>
+        <Backdrop photo="cases" priority />
         <div className="section-wrap">
           <h1>
             Case studies,

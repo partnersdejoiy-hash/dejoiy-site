@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Clock, Check } from "lucide-react";
 import ContactForm from "../components/ContactForm";
+import Backdrop from "../components/Backdrop";
 
 const contactDetails = [
   { Icon: Mail, label: "Business email", value: "hello@corp.dejoiy.com", href: "mailto:hello@corp.dejoiy.com" },
@@ -11,7 +12,8 @@ const contactDetails = [
 export default function ContactPage() {
   return (
     <>
-      <section className="stage-hero" data-stock="yellow">
+      <section className="stage-hero" data-stock="yellow" data-cinema>
+        <Backdrop photo="contact" priority />
         <div className="section-wrap">
           <h1>
             Let’s talk about

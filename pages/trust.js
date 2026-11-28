@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, FileSignature, UserCheck, KeyRound, MapPin } from "lucide-react";
 import SEO from "../components/SEO";
+import Backdrop from "../components/Backdrop";
 
 // Confirmed by the owner (Nov 2026). Everything else on this page is described
 // as agreed per engagement. Do not add certifications or audits unless verified.
@@ -76,7 +77,8 @@ export default function Trust() {
         title="Trust Centre"
         description="How DEJOIY Solutions handles confidentiality, access, data, quality, human review, AI-assisted work and escalation."
       />
-      <section className="stage-hero" data-stock="paper">
+      <section className="stage-hero" data-stock="paper" data-cinema>
+        <Backdrop photo="trust" priority />
         <div className="section-wrap stage-hero-grid">
           <div>
             <h1>

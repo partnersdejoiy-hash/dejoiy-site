@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Search, ArrowUpRight, FileText, BookOpen } from "lucide-react";
 import SEO from "../../components/SEO";
 import { resources } from "../../data/resources";
+import Backdrop from "../../components/Backdrop";
 export default function Resources() {
   const [search, setSearch] = useState(""),
     [category, setCategory] = useState("All");
@@ -19,7 +20,8 @@ export default function Resources() {
         title="Resource library"
         description="Open DEJOIY guides and downloadable checklists for BPO planning, service delivery and employee verification. No email required."
       />
-      <section className="stage-hero" data-stock="purple">
+      <section className="stage-hero" data-stock="purple" data-cinema>
+        <Backdrop photo="back" priority />
         <div className="section-wrap">
           <h1>
             A little knowledge.

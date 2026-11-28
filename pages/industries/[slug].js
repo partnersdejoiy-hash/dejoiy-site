@@ -5,6 +5,7 @@ import SEO from "../../components/SEO";
 import ContactForm from "../../components/ContactForm";
 import { industries } from "../../data/industries";
 import { services } from "../../data/services";
+import Backdrop from "../../components/Backdrop";
 
 export default function Industry({ industry }) {
   const related = industry.services.map((s) => services.find((x) => x.slug === s)).filter(Boolean);
@@ -13,7 +14,8 @@ export default function Industry({ industry }) {
     <>
       <SEO title={`${industry.title} — Industries`} description={industry.description} />
 
-      <section className="stage-hero" data-stock={industry.stock}>
+      <section className="stage-hero" data-stock={industry.stock} data-cinema>
+        <Backdrop photo={industry.photo} priority />
         <div className="section-wrap stage-hero-grid">
           <div>
             <Link href="/industries" className="stage-kicker-link">
@@ -32,11 +34,6 @@ export default function Industry({ industry }) {
               </a>
             </div>
           </div>
-          {industry.image ? (
-            <figure className="why-photo m-0" style={{ aspectRatio: "1 / 1" }}>
-              <Image src={industry.image} alt="" fill priority sizes="(max-width: 900px) 100vw, 40vw" />
-            </figure>
-          ) : (
             <div className="ticket" aria-hidden="true" style={{ "--tear": "74%" }}>
               <div className="ticket-top">
                 <div className="ticket-ref">
@@ -61,7 +58,6 @@ export default function Industry({ industry }) {
                 </span>
               </div>
             </div>
-          )}
         </div>
       </section>
 

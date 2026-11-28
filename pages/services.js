@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import ServiceCard from "../components/ServiceCard";
 import CallToAction from "../components/CallToAction";
 import { services } from "../data/services";
+import Backdrop from "../components/Backdrop";
 
 const groups = [
   ["Customer operations", ["customer-experience", "sales-support"]],
@@ -14,7 +15,8 @@ const groups = [
 export default function Services() {
   return (
     <>
-      <section className="stage-hero" data-stock="sky">
+      <section className="stage-hero" data-stock="sky" data-cinema>
+        <Backdrop video="office" priority />
         <div className="section-wrap">
           <h1>
             Every request,

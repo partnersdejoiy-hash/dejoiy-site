@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import InsightCard from "../components/InsightCard";
 import { insights } from "../data/insights";
+import Backdrop from "../components/Backdrop";
 const topics = ["All", ...new Set(insights.map((a) => a.category))];
 export default function Insights() {
   const [search, setSearch] = useState("");
@@ -17,7 +18,8 @@ export default function Insights() {
   const [lead, ...rest] = filtered ? [null, ...items] : items;
   return (
     <>
-      <section className="stage-hero" data-stock="purple">
+      <section className="stage-hero" data-stock="purple" data-cinema>
+        <Backdrop photo="insights" priority />
         <div className="section-wrap">
           <h1>
             Better questions.

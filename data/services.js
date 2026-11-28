@@ -1,3 +1,4 @@
+import { photos } from "./media";
 export const services = [
   {
     slug: "customer-experience",
@@ -7,7 +8,8 @@ export const services = [
     short: "Support that feels like your brand.",
     description:
       "Voice, chat and email support with clear ownership from first contact to resolution.",
-    image: "/services/customer-experience.jpg",
+    image: photos.cx.src,
+    photo: "cx",
     tags: ["Voice & chat", "Email support", "Escalations"],
     tasks: [
       "Map customer journeys and common contact reasons.",
@@ -28,7 +30,8 @@ export const services = [
     short: "Bring order to everyday operations.",
     description:
       "Documentation, data processing and administrative workflows designed around accuracy and accountability.",
-    image: "/services/back-office.jpg",
+    image: photos.back.src,
+    photo: "back",
     tags: ["Data processing", "Documentation", "Reconciliation"],
     tasks: [
       "Document inputs, approval rules and exception paths.",
@@ -45,7 +48,8 @@ export const services = [
     short: "Better data. More dependable AI.",
     description:
       "Human annotation, validation and quality review for structured AI data workflows.",
-    image: "/services/ai-data-operations.jpg",
+    image: photos.aidata.src,
+    photo: "aidata",
     tags: ["Annotation", "Validation", "Data quality"],
     tasks: [
       "Define annotation guidelines and sample acceptance criteria.",
@@ -62,7 +66,8 @@ export const services = [
     short: "Careful decisions at critical moments.",
     description:
       "Policy-based review, fraud-support queues and escalation operations for digital platforms.",
-    image: "/services/trust-safety.jpg",
+    image: photos.ts.src,
+    photo: "ts",
     tags: ["Policy operations", "Risk review", "Escalations"],
     tasks: [
       "Translate your policies into decision guides.",
@@ -79,7 +84,8 @@ export const services = [
     short: "Human judgment for digital communities.",
     description:
       "Context-aware review of user content, supported by defined policies and quality checks.",
-    image: "/services/content-moderation.jpg",
+    image: photos.cm.src,
+    photo: "cm",
     tags: ["Content review", "Policy calibration", "Quality checks"],
     tasks: [
       "Agree content categories and escalation thresholds.",
@@ -96,7 +102,8 @@ export const services = [
     short: "Give your sales team time to sell.",
     description:
       "Lead qualification, CRM upkeep and follow-up coordination for organised revenue operations.",
-    image: "/services/sales-support.jpg",
+    image: photos.sales.src,
+    photo: "sales",
     tags: ["Lead qualification", "CRM support", "Follow-up"],
     tasks: [
       "Agree your qualification criteria and handoff rules.",
@@ -117,7 +124,8 @@ export const services = [
     short: "Human feedback with a clear standard.",
     description:
       "Human evaluation and feedback workflows that help teams assess model behaviour and output quality.",
-    image: "/services/ai-model-training.jpg",
+    image: photos.aitrain.src,
+    photo: "aitrain",
     tags: ["Human evaluation", "Feedback", "Quality review"],
     tasks: [
       "Translate model goals into evaluation rubrics.",
@@ -134,7 +142,8 @@ export const services = [
     short: "Disciplined support for sensitive workflows.",
     description:
       "Document review and verification support within your organisation’s approved policies and controls.",
-    image: "/services/financial-compliance.jpg",
+    image: photos.fin.src,
+    photo: "fin",
     tags: ["Document review", "Verification support", "Exception handling"],
     tasks: [
       "Define the permitted scope and access requirements.",

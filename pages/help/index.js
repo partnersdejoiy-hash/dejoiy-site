@@ -10,6 +10,7 @@ import {
 import SEO from "../../components/SEO";
 import HelpRoutes from "../../components/HelpRoutes";
 import { helpFAQs } from "../../data/help";
+import Backdrop from "../../components/Backdrop";
 export default function Help() {
   const [query, setQuery] = useState("");
   const faqs = helpFAQs.filter((f) =>
@@ -23,7 +24,8 @@ export default function Help() {
         title="Help & Documents"
         description="Find the right team, request employee documents, check verification requirements and explore DEJOIY guides."
       />
-      <section className="stage-hero" data-stock="yellow">
+      <section className="stage-hero" data-stock="yellow" data-cinema>
+        <Backdrop photo="help" priority />
         <div className="section-wrap stage-hero-grid">
           <div>
             <h1>

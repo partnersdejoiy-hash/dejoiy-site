@@ -5,6 +5,11 @@ import SEO from "../../components/SEO";
 import ContactForm from "../../components/ContactForm";
 import { services } from "../../data/services";
 import { serviceDetails } from "../../data/service-details";
+import Backdrop from "../../components/Backdrop";
+import { photos } from "../../data/media";
+
+// A people shot for the overview, so it never repeats the hero picture.
+const teamShots = ["cases", "help", "careers", "trust", "meet", "insights", "cx", "sales"];
 
 const sections = [
   ["overview", "Overview"],
@@ -17,11 +22,13 @@ const sections = [
 
 export default function Service({ service, detail }) {
   const others = services.filter((s) => s.slug !== service.slug);
+  const shot = teamShots[services.findIndex((s) => s.slug === service.slug)] || "cases";
   return (
     <>
       <SEO title={service.title} description={service.description} />
 
-      <section className="stage-hero" data-stock={service.stock}>
+      <section className="stage-hero" data-stock={service.stock} data-cinema>
+        <Backdrop photo={service.photo} priority />
         <div className="section-wrap stage-hero-grid">
           <div>
             <Link href="/services" className="stage-kicker-link">
@@ -105,7 +112,7 @@ export default function Service({ service, detail }) {
       <section id="overview" className="section-wrap section-space scroll-mt-40" aria-labelledby="overview-title">
         <div className="why-grid">
           <figure className="why-photo m-0" style={{ aspectRatio: "5 / 4" }}>
-            <Image src={service.image} alt="" fill priority sizes="(max-width: 900px) 100vw, 50vw" />
+            <Image src={photos[shot].src} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" />
             <figcaption>{service.tags[0]}</figcaption>
           </figure>
           <div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import Backdrop from "../components/Backdrop";
 
 const people = [
   {
@@ -81,7 +82,8 @@ export default function OurPeoplePage() {
   const [first, second, ...team] = people;
   return (
     <>
-      <section className="stage-hero" data-stock="mint">
+      <section className="stage-hero" data-stock="mint" data-cinema>
+        <Backdrop photo="help" priority />
         <div className="section-wrap">
           <h1>
             Great humans,
