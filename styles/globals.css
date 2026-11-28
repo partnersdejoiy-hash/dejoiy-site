@@ -5074,3 +5074,8 @@ body[data-route="access"] .page-intro {
     justify-content: center;
   }
 }
+.foot-credits a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
