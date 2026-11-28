@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight, Check, Lock, UserCheck, KeyRound, MapPin } from "lucide-react";
 import JoyOrbit from "../components/JoyOrbit";
 import Backdrop from "../components/Backdrop";
+import MotionToggle from "../components/MotionToggle";
 import WorkflowStory from "../components/WorkflowStory";
 import ContactForm from "../components/ContactForm";
 import CaseFile from "../components/CaseFile";
@@ -85,6 +86,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <MotionToggle />
         <div className="cine-proof">
           <ul className="section-wrap" aria-label="In place today">
             {commitments.map(([Icon, label]) => (

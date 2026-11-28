@@ -38,7 +38,7 @@ export default function About() {
     <>
       <section className="stage-hero" data-stock="yellow" data-cinema>
         <Backdrop photo="delhi" priority />
-        <div className="section-wrap stage-hero-grid">
+        <div className="section-wrap">
           <div>
             <h1>
               Good business.

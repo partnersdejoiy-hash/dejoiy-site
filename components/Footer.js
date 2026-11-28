@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { mediaCredits } from "../data/media";
+import { services } from "../data/services";
 
 const groups = [
+  {
+    title: "Services",
+    links: services.map((s) => [s.title, `/services/${s.slug}`]),
+  },
   {
     title: "Company",
     links: [

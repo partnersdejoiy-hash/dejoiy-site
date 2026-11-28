@@ -8,6 +8,17 @@ module.exports = {
   },
   async redirects() {
     return [
+      // Old legal links go straight to their final home in one hop.
+      ...[
+        ["/privacy", "https://www.dejoiy.co.in/privacy"],
+        ["/terms", "https://www.dejoiy.co.in/terms"],
+        ["/legal", "https://www.dejoiy.co.in/legal#business"],
+      ].map(([source, destination]) => ({
+        source,
+        has: [{ type: "host", value: "business.dejoiy.com" }],
+        destination,
+        permanent: false,
+      })),
       // The site moved from business.dejoiy.com; keep every old link working.
       {
         source: "/:path*",
@@ -38,6 +49,7 @@ module.exports = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "no-referrer" },
           { key: "X-Frame-Options", value: "DENY" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
         ],
       },
     ];

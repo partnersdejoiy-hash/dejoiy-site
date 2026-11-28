@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
-import SEO from "../../components/SEO";
+import SEO, { breadcrumbs } from "../../components/SEO";
 import ContactForm from "../../components/ContactForm";
 import { industries } from "../../data/industries";
 import { services } from "../../data/services";
@@ -12,7 +12,11 @@ export default function Industry({ industry }) {
   const others = industries.filter((i) => i.slug !== industry.slug);
   return (
     <>
-      <SEO title={`${industry.title} — Industries`} description={industry.description} />
+      <SEO
+        title={`${industry.title} — Industries`}
+        description={industry.description}
+        jsonLd={[breadcrumbs([["Industries", "/industries"], [industry.title, `/industries/${industry.slug}`]])]}
+      />
 
       <section className="stage-hero" data-stock={industry.stock} data-cinema>
         <Backdrop photo={industry.photo} priority />

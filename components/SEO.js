@@ -46,7 +46,31 @@ const meta = {
     "Submit an authorised employment verification request to DEJOIY.",
   ],
 };
-export default function SEO({ title, description, noindex = false }) {
+const SITE = "https://solutions.dejoiy.com";
+// Site-wide identity. Only facts the owner has confirmed: no address, ratings or claims.
+const org = {
+  "@type": "Organization",
+  "@id": `${SITE}/#org`,
+  name: "DEJOIY Solutions",
+  url: SITE,
+  logo: `${SITE}/brand/dejoiy-wordmark.svg`,
+  email: "hello@corp.dejoiy.com",
+  parentOrganization: { "@type": "Organization", name: "DEJOIY India Private Limited", url: "https://www.dejoiy.co.in" },
+};
+const site = { "@type": "WebSite", "@id": `${SITE}/#site`, name: "DEJOIY Solutions", url: SITE, publisher: { "@id": `${SITE}/#org` } };
+
+// crumbs: [[name, path], ...] after Home
+export const breadcrumbs = (crumbs) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [["Home", "/"], ...crumbs].map(([name, path], i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name,
+    item: SITE + (path === "/" ? "" : path),
+  })),
+});
+
+export default function SEO({ title, description, noindex = false, jsonLd = [] }) {
   const router = useRouter();
   const fallback = meta[router.pathname] || [
     "Business Operations",
@@ -55,7 +79,8 @@ export default function SEO({ title, description, noindex = false }) {
   const t = `${title || fallback[0]} | DEJOIY Solutions`;
   const d = description || fallback[1];
   const canonical =
-    "https://solutions.dejoiy.com" + router.asPath.split("?")[0].split("#")[0];
+    SITE + router.asPath.split("?")[0].split("#")[0].replace(/\/$/, "");
+  const graph = { "@context": "https://schema.org", "@graph": [org, site, ...jsonLd] };
   return (
     <Head>
       <title>{t}</title>
@@ -69,13 +94,18 @@ export default function SEO({ title, description, noindex = false }) {
       <meta property="og:title" content={t} key="og:title" />
       <meta property="og:description" content={d} key="og:description" />
       <meta property="og:url" content={canonical} key="og:url" />
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="DEJOIY Solutions" />
-      <meta
-        property="og:image"
-        content="https://solutions.dejoiy.com/favicon.png"
+      <meta property="og:type" content="website" key="og:type" />
+      <meta property="og:site_name" content="DEJOIY Solutions" key="og:site_name" />
+      <meta property="og:image" content={`${SITE}/og.png`} key="og:image" />
+      <meta property="og:image:width" content="1200" key="og:image:width" />
+      <meta property="og:image:height" content="630" key="og:image:height" />
+      <meta property="og:image:alt" content="DEJOIY Solutions: Good business. Great humans." key="og:image:alt" />
+      <meta name="twitter:card" content="summary_large_image" key="twitter:card" />
+      <script
+        type="application/ld+json"
+        key="ld"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }}
       />
-      <meta name="twitter:card" content="summary" />
       {noindex && <meta name="robots" content="noindex,follow" key="robots" />}
     </Head>
   );

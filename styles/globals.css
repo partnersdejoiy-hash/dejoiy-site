@@ -2848,7 +2848,7 @@ a.docket:hover .docket-go svg {
 }
 .foot-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.4fr) repeat(5, minmax(0, 1fr));
   gap: 2rem;
 }
 .foot-brand img {
@@ -5078,4 +5078,171 @@ body[data-route="access"] .page-intro {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ── Header: services panel ──────────────────────── */
+.nav-drop {
+  position: relative;
+}
+.nav-drop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.nav-drop-toggle:hover,
+.nav-drop-toggle[aria-expanded="true"] {
+  background: var(--paper-2);
+}
+.nav-drop-toggle[aria-current="page"] {
+  background: var(--yellow-soft);
+}
+.nav-drop-toggle svg {
+  transition: transform 0.25s var(--ease-out);
+}
+.nav-drop-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.nav-panel {
+  position: absolute;
+  top: 100%;
+  left: -1rem;
+  z-index: 120;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2rem;
+  width: min(760px, calc(100vw - 2 * var(--gutter)));
+  margin-top: 0.5rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 30px 60px -30px rgba(23, 37, 84, 0.45), 0 0 0 1px rgba(23, 37, 84, 0.06);
+  animation: panel-in 0.22s var(--ease-out);
+}
+.nav-panel[hidden] {
+  display: none;
+}
+/* Bridge the gap so the pointer can travel into the panel */
+.nav-panel::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem 0 auto;
+  height: 0.75rem;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.nav-panel-title {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.nav-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-panel-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.2rem;
+}
+.nav-panel-services a {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.nav-panel-services a:hover,
+.nav-panel-services a:focus-visible {
+  background: var(--yellow-soft);
+}
+.nav-panel-services strong {
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+.nav-panel-services span {
+  font-size: 0.82rem;
+  font-weight: 450;
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+.nav-panel-industries a {
+  display: block;
+  padding: 0.32rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav-panel-industries a:hover,
+.nav-panel-industries a:focus-visible {
+  background: var(--paper-2);
+}
+.desktop-nav .nav-panel a {
+  padding-inline: 0.7rem;
+}
+.nav-panel-all {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+  font-weight: 650;
+  font-size: 0.92rem;
+  color: var(--ink) !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--yellow) !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel {
+    animation: none;
+  }
+}
+
+/* ── Motion pause (WCAG 2.2.2) ───────────────────── */
+.motion-toggle {
+  position: absolute;
+  right: var(--gutter);
+  top: 1.25rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(var(--scrim), 0.45);
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.motion-toggle:hover {
+  background: rgba(var(--scrim), 0.75);
+}
+html[data-motion="paused"] .ticker-track,
+html[data-motion="paused"] .rotator-track,
+html[data-motion="paused"] .ind-live::before {
+  animation-play-state: paused;
 }

@@ -9,7 +9,7 @@ export default function Careers() {
     <>
       <section className="stage-hero" data-stock="mint" data-cinema>
         <Backdrop photo="careers" priority />
-        <div className="section-wrap stage-hero-grid">
+        <div className="section-wrap">
           <div>
             <h1>
               Good work starts

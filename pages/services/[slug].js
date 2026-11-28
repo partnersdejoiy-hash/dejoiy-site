@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, Check, ChevronDown } from "lucide-react";
-import SEO from "../../components/SEO";
+import SEO, { breadcrumbs } from "../../components/SEO";
 import ContactForm from "../../components/ContactForm";
 import { services } from "../../data/services";
 import { serviceDetails } from "../../data/service-details";
@@ -25,7 +25,21 @@ export default function Service({ service, detail }) {
   const shot = teamShots[services.findIndex((s) => s.slug === service.slug)] || "cases";
   return (
     <>
-      <SEO title={service.title} description={service.description} />
+      <SEO
+        title={service.title}
+        description={service.description}
+        jsonLd={[
+          {
+            "@type": "Service",
+            name: service.title,
+            description: service.description,
+            serviceType: service.title,
+            url: `https://solutions.dejoiy.com/services/${service.slug}`,
+            provider: { "@id": "https://solutions.dejoiy.com/#org" },
+          },
+          breadcrumbs([["Services", "/services"], [service.title, `/services/${service.slug}`]]),
+        ]}
+      />
 
       <section className="stage-hero" data-stock={service.stock} data-cinema>
         <Backdrop photo={service.photo} priority />
@@ -218,6 +232,11 @@ export default function Service({ service, detail }) {
               Human oversight
             </h2>
             <p>{detail.oversight}</p>
+            <p className="mt-4">
+              <Link href="/trust" className="text-link">
+                How we protect access and data: Trust Centre
+              </Link>
+            </p>
           </div>
           <div className="panel" data-stock="mint">
             <h2 className="panel-title">Escalation</h2>

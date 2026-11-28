@@ -20,7 +20,7 @@ export default function Backdrop({ photo, video, priority = false, position = "c
     const start = () => {
       const wide = window.matchMedia("(min-width: 900px)").matches;
       el.src = wide ? clip.large : clip.small;
-      el.play().catch(() => {});
+      if (document.documentElement.dataset.motion !== "paused") el.play().catch(() => {});
     };
     const later = () => (idle = (window.requestIdleCallback || setTimeout)(start, { timeout: 2000 }));
     if (document.readyState === "complete") later();
@@ -28,7 +28,8 @@ export default function Backdrop({ photo, video, priority = false, position = "c
     // Pause when off screen to save battery.
     const io = new IntersectionObserver(([e]) => {
       if (!el.src) return;
-      e.isIntersecting ? el.play().catch(() => {}) : el.pause();
+      const paused = document.documentElement.dataset.motion === "paused";
+      e.isIntersecting && !paused ? el.play().catch(() => {}) : el.pause();
     });
     io.observe(el);
     return () => {
