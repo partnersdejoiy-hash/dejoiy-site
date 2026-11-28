@@ -167,6 +167,12 @@ One white docket with four stages, each pressed with a rotated ring stamp (Disco
 - **Rail:** horizontally scrolling mini-dockets for related services.
 - **Panels, portraits, job rows, article layout, feature card:** see `styles/globals.css`, section "Inner pages".
 
+### Service and trust patterns
+- **Local nav:** sticky in-page section bar on service pages (Overview, How it works, Scope, Quality, FAQs, Enquire), last link in yellow.
+- **Checklist, deliverable tickets, escalation ladder, tri-panels (Technology / Human oversight / Escalation), FAQ accordion.**
+- **Confirmed cards:** Trust Centre facts carry a green "Confirmed" stamp. Use the stamp only for facts the owner has confirmed.
+- **Joy Orbit:** seven labelled parts as buttons; the selected part is highlighted and explained in a panel below with one link.
+
 ## Do's and Don'ts
 
 ### Do:

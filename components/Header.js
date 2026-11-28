@@ -8,6 +8,7 @@ const links = [
   ["Services", "/services"],
   ["Industries", "/industries"],
   ["Case studies", "/case-studies"],
+  ["Trust", "/trust"],
   ["About", "/about"],
   ["Careers", "/careers"],
   ["Help & Docs", "/help"],
@@ -57,7 +58,7 @@ export default function Header() {
             ))}
           </nav>
           <Link href="/contact" className="button-primary header-cta">
-            Talk to DEJOIY <ArrowUpRight size={16} aria-hidden="true" />
+            Discuss your needs <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
           <button
             ref={toggle}

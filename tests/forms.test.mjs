@@ -6,7 +6,10 @@ const body = {
   email: "review@example.com",
   company: "Example",
   country: "India",
+  industry: "insurance",
   service: "customer-experience",
+  workload: "",
+  timeline: "1-3-months",
   message: "Testing validation without sending real email.",
   consent: true,
   website: "",
@@ -131,6 +134,10 @@ test("validation rejects bad email, unknown services, long messages and missing 
   for (const change of [
     { email: "bad" },
     { service: "invented" },
+    { industry: "invented" },
+    { industry: "" },
+    { timeline: "tomorrow" },
+    { workload: "huge" },
     { message: "x".repeat(4001) },
     { consent: false },
     { name: "Injected\r\nHeader" },
@@ -248,4 +255,35 @@ test("BGV routes only to its configured inbox and refuses unknown or missing rou
     const result = await call("employee-verification", request({ body }), async () => { throw Error("Must not send"); }, { env: configured });
     assert.equal(result.code, expected);
   }
+});
+
+test("optional enquiry details may be omitted", () => {
+  const { workload, timeline, ...rest } = body;
+  assert.equal(Object.keys(validate("contact", rest).fields).length, 0);
+});
+test("confirmation email is sent only when configured and never echoes the message", async () => {
+  const sent = [];
+  const send = async (mail) => (sent.push(mail), { data: { id: "mock-id" } });
+  await call("contact", request(), send);
+  assert.equal(sent.length, 1);
+  sent.length = 0;
+  const res = await call("contact", request(), send, {
+    env: { ...env, CONTACT_CONFIRMATION: "true" },
+  });
+  assert.equal(res.code, 200);
+  assert.equal(sent.length, 2);
+  assert.deepEqual(sent[1].to, [body.email]);
+  assert.ok(!sent[1].text.includes(body.message));
+  assert.ok(!sent[1].html.includes("<script>"));
+});
+test("a failed confirmation email does not fail an accepted enquiry", async () => {
+  let n = 0;
+  const send = async () => {
+    if (n++ === 1) throw new Error("boom");
+    return { data: { id: "mock-id" } };
+  };
+  const res = await call("contact", request(), send, {
+    env: { ...env, CONTACT_CONFIRMATION: "true" },
+  });
+  assert.equal(res.code, 200);
 });

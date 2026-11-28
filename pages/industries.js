@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import CallToAction from "../components/CallToAction";
 import { industries } from "../data/industries";
 
@@ -47,23 +49,24 @@ export default function IndustriesPage() {
         </h2>
         <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 list-none p-0 m-0">
           {industries.map((industry) => (
-            <li key={industry.title}>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-paper-2">
-                <Image
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  src={industry.image}
-                  alt=""
-                  className="object-cover"
-                />
-              </div>
-              <h3 className="mt-6 text-3xl font-semibold leading-tight tracking-tight m-0">
-                {industry.title}
-              </h3>
-              <p className="mt-2 text-lg font-semibold text-ink">{industry.short}</p>
-              <p className="mt-2 text-lg text-ink-2 leading-relaxed max-w-xl">
-                {industry.description}
-              </p>
+            <li key={industry.slug}>
+              <Link href={`/industries/${industry.slug}`} className="industry-card">
+                <div className="industry-card-media" data-stock={industry.stock}>
+                  {industry.image ? (
+                    <Image fill sizes="(max-width: 768px) 100vw, 50vw" src={industry.image} alt="" className="object-cover" />
+                  ) : (
+                    <ShieldCheck size={64} strokeWidth={1.2} aria-hidden="true" />
+                  )}
+                </div>
+                <h3 className="mt-6 text-3xl font-semibold leading-tight tracking-tight m-0">
+                  {industry.title}
+                </h3>
+                <p className="mt-2 text-lg font-semibold text-ink">{industry.short}</p>
+                <p className="mt-2 text-lg text-ink-2 leading-relaxed max-w-xl">{industry.description}</p>
+                <span className="docket-go mt-4">
+                  Explore {industry.title} <ArrowUpRight size={17} aria-hidden="true" />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

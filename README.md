@@ -17,6 +17,24 @@ Development and production servers use port 5000. `npm test` exercises form
 validation, delivery rejection, HTML escaping, origin checks and PDF attachments
 with a mocked mail provider. It does not send real email.
 
+## Site structure (DEJOIY Solutions)
+
+- `/` homepage with the interactive Joy Orbit (seven parts; buttons are keyboard and
+  touch accessible; 3D only on fine-pointer desktops, static SVG elsewhere).
+- `/services/[slug]`: twelve sections per service from `data/service-details.js`
+  (problems, overview, workflow, scope, quality, technology, human oversight,
+  escalation, deliverables, pilot, FAQs, service-specific enquiry form).
+- `/industries/[slug]`: nine industries from `data/industries.js`. Insurance names
+  the UK retention workflow the team runs today (owner-confirmed, no client name).
+- `/trust`: Trust Centre. Only four facts are stated as confirmed (NDA with every
+  client, background-checked staff, least-privilege access, delivery from India).
+  Everything else is described as agreed per engagement. No certifications are
+  listed; add one only when it has actually been awarded.
+- The contact form asks for industry (required), team size and start date
+  (optional). Option values must match the allowlists in `lib/form-handler.mjs`.
+- The Joi guide (`public/joi/`) loads after the visitor's first interaction or
+  8 seconds, so its 3D files never compete with page load.
+
 ## Content and brand
 
 - `data/services.js`: service pages, descriptions and planning measures.
@@ -44,6 +62,7 @@ Server-only environment variables (never prefix these with `NEXT_PUBLIC_`):
 | `VERIFICATION_TO_EMAIL` | Employment verification recipient; required for this route                              |
 | `BGV_TO_EMAIL`          | Background verification recipient; required for BGV                                     |
 | `CAREERS_EMAIL`         | Application recipient; falls back to `CONTACT_EMAIL`                                    |
+| `CONTACT_CONFIRMATION`  | `true` sends enquirers a short acknowledgement email; off by default                   |
 
 Forms call `/api/contact`, `/api/careers` and `/api/employee-verification`.
 The server checks method, content type, same-host browser origin, field lengths,

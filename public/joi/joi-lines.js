@@ -1,7 +1,7 @@
 /* What Joi says on business.dejoiy.com, per page (first part of the URL). */
 window.JOI_ASSETS = '/joi/';
 window.JOI_LINES = {
-  home: { hero: ["Hi, I'm Joi! This is DEJOIY Business: real teams running support and operations for you.", [['Our services', '/services'], ['Talk to us', '/contact']]] },
+  home: { hero: ["Hi, I'm Joi! This is DEJOIY Solutions: real teams running support and operations for you.", [['Our services', '/services'], ['Talk to us', '/contact']]] },
   services: { hero: ["Pick a service to see how we'd run it for you.", [['Get a quote', '/contact']]] },
   industries: { hero: ["Find your industry. Each one shows what we usually take care of.", [['Talk to us', '/contact']]] },
   about: { hero: ["Here's who we are and how we work. People first, always.", [['Meet our people', '/our-people']]] },
@@ -18,7 +18,8 @@ window.JOI_LINES = {
   '404': { hero: ["Oops, this page went missing. Let me take you home.", [['Go home', '/']]] }
 };
 
-/* Load Joi's 3D pieces one after another once the page is idle (order matters). */
+/* Load Joi's 3D pieces one after another (order matters), after the visitor's
+   first interaction or 8 s, so the 3D guide never competes with page load. */
 (function () {
   var files = ['three.min.js', 'GLTFLoader.js', 'meshopt_decoder.js', 'joi-guide.js'];
   function next(i) {
@@ -36,5 +37,14 @@ window.JOI_LINES = {
     document.body.setAttribute('data-page', seg);
     next(0);
   }
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 1200);
+  var started = false;
+  var events = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
+  function go() {
+    if (started) return;
+    started = true;
+    events.forEach(function (e) { window.removeEventListener(e, go); });
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 300);
+  }
+  events.forEach(function (e) { window.addEventListener(e, go, { passive: true, once: true }); });
+  setTimeout(go, 8000);
 })();

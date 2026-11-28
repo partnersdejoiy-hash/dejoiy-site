@@ -16,6 +16,7 @@ const groups = [
       ["Services", "/services"],
       ["Industries", "/industries"],
       ["Case studies", "/case-studies"],
+      ["Trust Centre", "/trust"],
       ["Resource library", "/resources"],
       ["Insights", "/insights"],
     ],

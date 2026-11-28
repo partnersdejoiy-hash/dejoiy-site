@@ -20,7 +20,7 @@ test("form delivery keeps the API key next to the Idempotency-Key", async () => 
       {
         method: "POST",
         headers: { host: "x", "content-type": "application/json" },
-        body: { name: "QA", email: "qa@example.com", company: "X", country: "IN", service: "other", message: "Testing the delivery path.", consent: true, startedAt: Date.now() - 5000, requestId: "abcdefghijklmnopqrstuvwx" },
+        body: { name: "QA", email: "qa@example.com", company: "X", country: "IN", industry: "technology", service: "other", message: "Testing the delivery path.", consent: true, startedAt: Date.now() - 5000, requestId: "abcdefghijklmnopqrstuvwx" },
       },
       res,
     );

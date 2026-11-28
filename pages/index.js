@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import JoyOrbit from "../components/JoyOrbit";
 import ServiceCard from "../components/ServiceCard";
 import WorkflowStory from "../components/WorkflowStory";
@@ -50,15 +50,16 @@ export default function Home() {
                 Great <span className="joy">humans.</span>
               </span>
             </h1>
-            <p className="hero-sub">Your business deserves better operations.</p>
+            <p className="hero-sub">Built for better business.</p>
             <p className="lede">
-              People-led. Technology-enabled. DEJOIY Solutions helps businesses
-              deliver exceptional customer experiences and smarter operational
+              People-led. Technology-enabled. We combine human expertise,
+              intelligent technology and operational discipline to help
+              businesses deliver better customer experiences and smarter
               outcomes.
             </p>
             <div className="hero-actions">
               <Link href="#consultation" className="button-primary">
-                Talk to DEJOIY <ArrowUpRight size={18} aria-hidden="true" />
+                Discuss your business needs <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
               <Link href="#capabilities" className="button-secondary">
                 Explore our capabilities
@@ -116,10 +117,10 @@ export default function Home() {
           </div>
           <ul className="industry-list">
             {industries.map((ind) => (
-              <li key={ind.title}>
-                <Link href="/industries">
-                  <span className="industry-thumb">
-                    <Image src={ind.image} alt="" fill sizes="68px" />
+              <li key={ind.slug}>
+                <Link href={`/industries/${ind.slug}`}>
+                  <span className="industry-thumb" data-stock={ind.stock}>
+                    {ind.image ? <Image src={ind.image} alt="" fill sizes="68px" /> : <ShieldCheck size={28} aria-hidden="true" />}
                   </span>
                   <span>
                     <strong>{ind.title}</strong>

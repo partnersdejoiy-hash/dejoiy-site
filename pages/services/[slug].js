@@ -1,14 +1,22 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import SEO from "../../components/SEO";
-import WorkflowStory from "../../components/WorkflowStory";
-import CallToAction from "../../components/CallToAction";
+import ContactForm from "../../components/ContactForm";
 import { services } from "../../data/services";
+import { serviceDetails } from "../../data/service-details";
 
-export default function Service({ service }) {
+const sections = [
+  ["overview", "Overview"],
+  ["how", "How it works"],
+  ["scope", "Scope"],
+  ["quality", "Quality"],
+  ["faqs", "FAQs"],
+  ["enquire", "Enquire"],
+];
+
+export default function Service({ service, detail }) {
   const others = services.filter((s) => s.slug !== service.slug);
-  const contact = { pathname: "/contact", query: { service: service.slug } };
   return (
     <>
       <SEO title={service.title} description={service.description} />
@@ -23,12 +31,12 @@ export default function Service({ service }) {
             <p className="stage-sub">{service.short}</p>
             <p className="lede">{service.description}</p>
             <div className="hero-actions">
-              <Link href={contact} className="button-primary">
+              <a href="#enquire" className="button-primary">
                 Discuss {service.title} <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-              <Link href="#how" className="button-secondary">
+              </a>
+              <a href="#how" className="button-secondary">
                 See how it runs
-              </Link>
+              </a>
             </div>
           </div>
           <div aria-hidden="true">
@@ -45,12 +53,12 @@ export default function Service({ service }) {
                     <dd>{service.tags.join(" · ")}</dd>
                   </div>
                   <div>
-                    <dt>Measured by</dt>
-                    <dd>{service.measures[0]}</dd>
+                    <dt>Runs in</dt>
+                    <dd>{detail.workflow.map(([s]) => s).join(" → ")}</dd>
                   </div>
                   <div>
-                    <dt>Reviewed</dt>
-                    <dd>Against an agreed scorecard</dd>
+                    <dt>Measured by</dt>
+                    <dd>{service.measures.join(", ")}</dd>
                   </div>
                 </dl>
               </div>
@@ -67,55 +75,115 @@ export default function Service({ service }) {
         </div>
       </section>
 
-      <section className="section-wrap" style={{ paddingTop: "var(--section)" }}>
-        <figure className="wide-photo">
-          <Image
-            src={service.image}
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 1320px) 100vw, 1240px"
-          />
-          <figcaption>{service.tags[0]}</figcaption>
-        </figure>
-      </section>
-
-      <section id="how" className="section-wrap section-space scroll-mt-28" aria-labelledby="work-title">
-        <div className="capabilities-head">
-          <h2 id="work-title" className="section-title">
-            What we work through with you.
-          </h2>
-          <p className="section-copy">
-            Before the first contact is handled, we agree how the work runs,
-            who owns each step and how quality is checked.
-          </p>
+      <nav className="local-nav" aria-label={`${service.title} sections`}>
+        <div className="section-wrap local-nav-row">
+          <strong>{service.title}</strong>
+          <span className="local-nav-links">
+            {sections.map(([id, label]) => (
+              <a key={id} href={`#${id}`}>
+                {label}
+              </a>
+            ))}
+          </span>
         </div>
+      </nav>
+
+      <section id="problems" className="section-wrap section-space" aria-labelledby="problems-title">
+        <h2 id="problems-title" className="section-title mb-12">
+          The problems it solves.
+        </h2>
         <ul className="trio">
-          {service.tasks.map((t) => (
-            <li key={t}>
-              <p>{t}</p>
+          {detail.problems.map(([title, text]) => (
+            <li key={title}>
+              <p>{title}</p>
+              <small>{text}</small>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="measures ink-field on-ink" aria-labelledby="measures-title">
-        <div className="section-wrap measures-grid">
+      <section id="overview" className="section-wrap section-space scroll-mt-40" aria-labelledby="overview-title">
+        <div className="why-grid">
+          <figure className="why-photo m-0" style={{ aspectRatio: "5 / 4" }}>
+            <Image src={service.image} alt="" fill priority sizes="(max-width: 900px) 100vw, 50vw" />
+            <figcaption>{service.tags[0]}</figcaption>
+          </figure>
           <div>
-            <h2 id="measures-title" className="section-title">
-              Measured, not promised.
+            <h2 id="overview-title" className="section-title">
+              How we run {service.title.toLowerCase()}.
+            </h2>
+            <p className="statement mt-8" style={{ fontSize: "clamp(1.35rem, 2.2vw, 1.75rem)" }}>
+              {detail.overview}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" className="section-wrap section-space scroll-mt-40" aria-labelledby="how-title">
+        <div className="route-head">
+          <h2 id="how-title" className="section-title">
+            The delivery workflow.
+          </h2>
+          <p className="section-copy">
+            Every stage has an owner and a written standard before the first
+            item is handled.
+          </p>
+        </div>
+        <ol className="route" style={{ "--n": detail.workflow.length }}>
+          {detail.workflow.map(([stage, text]) => (
+            <li key={stage} className="route-stage">
+              <span className="route-stamp" aria-hidden="true">
+                {stage}
+              </span>
+              <h3>
+                <span className="sr-only">{stage}: </span>
+                {text}
+              </h3>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="scope" className="section-wrap section-space scroll-mt-40" aria-labelledby="scope-title">
+        <div className="split">
+          <div>
+            <h2 id="scope-title" className="section-title">
+              Scope of support.
             </h2>
             <p className="section-copy">
-              We agree the measures that matter before delivery starts, then
-              review them with you on a regular rhythm.
+              What this service can cover. The exact scope is agreed with you
+              and written into the playbook.
             </p>
+          </div>
+          <ul className="checklist">
+            {detail.scope.map((s) => (
+              <li key={s}>
+                <Check size={20} aria-hidden="true" />
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="quality" className="measures ink-field on-ink scroll-mt-40" aria-labelledby="quality-title">
+        <div className="section-wrap measures-grid">
+          <div>
+            <h2 id="quality-title" className="section-title">
+              Quality you can see.
+            </h2>
+            <ul className="ink-list">
+              {detail.quality.map((q) => (
+                <li key={q}>{q}</li>
+              ))}
+            </ul>
             <p className="measures-note">
               Scope, access controls, service levels and reporting are agreed
               before delivery. These are planning measures, not performance
               guarantees.
             </p>
           </div>
-          <ul className="measure-list">
+          <ul className="measure-list" aria-label="Measures we agree with you">
             {service.measures.map((m) => (
               <li key={m}>
                 {m}
@@ -126,9 +194,122 @@ export default function Service({ service }) {
         </div>
       </section>
 
-      <WorkflowStory id="route" />
+      <section className="section-wrap section-space" aria-labelledby="people-title">
+        <div className="tri-panels">
+          <div className="panel" data-stock="sky">
+            <h2 id="tech-title" className="panel-title">
+              Technology
+            </h2>
+            <ul className="panel-list">
+              {detail.technology.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="panel" data-stock="yellow">
+            <h2 id="people-title" className="panel-title">
+              Human oversight
+            </h2>
+            <p>{detail.oversight}</p>
+          </div>
+          <div className="panel" data-stock="mint">
+            <h2 className="panel-title">Escalation</h2>
+            <ol className="ladder">
+              {detail.escalation.map(([who, what]) => (
+                <li key={who}>
+                  <strong>{who}</strong>
+                  <span>{what}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
 
-      <section className="section-wrap section-space" aria-labelledby="more-title">
+      <section className="section-wrap section-space" aria-labelledby="deliver-title">
+        <div className="split">
+          <div>
+            <h2 id="deliver-title" className="section-title">
+              What you receive.
+            </h2>
+            <p className="section-copy">Potential deliverables, confirmed during scoping.</p>
+          </div>
+          <ul className="deliverables">
+            {detail.deliverables.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section-wrap section-space" aria-labelledby="pilot-title">
+        <div className="route-head">
+          <h2 id="pilot-title" className="section-title">
+            Start with a pilot.
+          </h2>
+          <p className="section-copy">
+            Prove the approach on a small scope before it grows.
+          </p>
+        </div>
+        <ol className="route" style={{ "--n": detail.pilot.length }}>
+          {detail.pilot.map(([stage, text]) => (
+            <li key={stage} className="route-stage">
+              <span className="route-stamp" aria-hidden="true">
+                {stage}
+              </span>
+              <h3>
+                <span className="sr-only">{stage}: </span>
+                {text}
+              </h3>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="faqs" className="section-wrap section-space scroll-mt-40" aria-labelledby="faqs-title">
+        <div className="split">
+          <h2 id="faqs-title" className="section-title">
+            Questions, answered.
+          </h2>
+          <div className="faqs">
+            {detail.faqs.map(([q, a]) => (
+              <details key={q}>
+                <summary>
+                  {q}
+                  <ChevronDown size={20} aria-hidden="true" />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="enquire" className="consult scroll-mt-20" aria-labelledby="enquire-title">
+        <div className="section-wrap consult-grid">
+          <div>
+            <h2 id="enquire-title">Discuss {service.title}.</h2>
+            <p className="lede">
+              Tell us about your customers, volumes and goals. We’ll suggest a
+              scope you can start small with.
+            </p>
+            <p className="consult-mail">
+              Prefer email?{" "}
+              <a className="text-link" href="mailto:hello@corp.dejoiy.com">
+                hello@corp.dejoiy.com
+              </a>
+            </p>
+          </div>
+          <div className="consult-form">
+            <div className="consult-form-head">
+              <h3>{service.title} enquiry</h3>
+            </div>
+            <ContactForm service={service.slug} />
+          </div>
+        </div>
+      </section>
+
+      <section className="section-wrap section-space pb-24" aria-labelledby="more-title">
         <div className="rail-head">
           <h2 id="more-title" className="section-title">
             Pairs well with.
@@ -154,8 +335,6 @@ export default function Service({ service }) {
           ))}
         </ul>
       </section>
-
-      <CallToAction />
     </>
   );
 }
@@ -166,5 +345,10 @@ export function getStaticPaths() {
   };
 }
 export function getStaticProps({ params }) {
-  return { props: { service: services.find((s) => s.slug === params.slug) } };
+  return {
+    props: {
+      service: services.find((s) => s.slug === params.slug),
+      detail: serviceDetails[params.slug],
+    },
+  };
 }

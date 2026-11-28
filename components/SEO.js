@@ -37,6 +37,10 @@ const meta = {
     "Contact Our Team",
     "Discuss your customer support, back-office or AI operations requirements with DEJOIY.",
   ],
+  "/trust": [
+    "Trust Centre",
+    "How DEJOIY Solutions handles confidentiality, access, data, quality, human review and escalation.",
+  ],
   "/employee-verification": [
     "Employee Verification",
     "Submit an authorised employment verification request to DEJOIY.",
