@@ -4,6 +4,13 @@ module.exports = {
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
+      // The site moved from business.dejoiy.com; keep every old link working.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "business.dejoiy.com" }],
+        destination: "https://solutions.dejoiy.com/:path*",
+        permanent: true,
+      },
       { source: "/favicon.ico", destination: "/favicon.png", permanent: true },
       // One set of terms and privacy for every DEJOIY platform lives on dejoiy.co.in
       { source: "/privacy", destination: "https://www.dejoiy.co.in/privacy", permanent: false },
