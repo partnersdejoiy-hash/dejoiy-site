@@ -86,6 +86,7 @@ export default function SEO({ title, description, noindex = false, jsonLd = [] }
       <title>{t}</title>
       <meta name="description" content={d} key="description" />
       <link rel="canonical" href={canonical} key="canonical" />
+      <link rel="icon" href="/favicon.ico" sizes="48x48" />
       <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
