@@ -7,6 +7,7 @@ import MotionToggle from "../components/MotionToggle";
 import WorkflowStory from "../components/WorkflowStory";
 import ContactForm from "../components/ContactForm";
 import CaseFile from "../components/CaseFile";
+import HelloFilm from "../components/HelloFilm";
 import { services } from "../data/services";
 import { industries } from "../data/industries";
 import { insights } from "../data/insights";
@@ -194,6 +195,8 @@ export default function Home() {
           <JoyOrbit />
         </div>
       </section>
+
+      <HelloFilm />
 
       <section className="ind-rail-section" aria-labelledby="industries-title">
         <div className="section-wrap ind-rail-head">
