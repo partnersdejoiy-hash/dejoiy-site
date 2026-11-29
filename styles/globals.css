@@ -5247,7 +5247,7 @@ html[data-motion="paused"] .ind-live::before {
   animation-play-state: paused;
 }
 
-/* ── Hello world film ───────────────────────────── */
+/* ── Hello world film: plain Joy Yellow, the film framed as the D ── */
 .hello-section {
   background: var(--paper);
   padding-top: 0;
@@ -5261,36 +5261,34 @@ html[data-motion="paused"] .ind-live::before {
   align-items: center;
   padding: clamp(2rem, 5vw, 4.5rem);
   border-radius: clamp(28px, 3vw, 40px);
-  color: #fff;
-  background:
-    radial-gradient(45% 55% at 80% 45%, rgba(124, 58, 237, 0.38), transparent 70%),
-    radial-gradient(40% 45% at 6% 8%, rgba(255, 210, 63, 0.18), transparent 70%),
-    radial-gradient(35% 40% at 10% 100%, rgba(249, 115, 22, 0.2), transparent 70%),
-    var(--ink);
+  color: var(--ink);
+  background: var(--yellow);
 }
 .hello-kicker {
   margin: 0 0 1rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--ink);
 }
 .hello-copy h2 {
   margin: 0;
-  color: #fff;
+  color: var(--ink);
   font-size: clamp(2.6rem, 6vw, 5.4rem);
   font-weight: 730;
   line-height: 0.96;
   letter-spacing: -0.045em;
 }
 .hello-copy .joy {
-  color: var(--yellow);
+  color: var(--ink);
+  font-style: italic;
+  font-weight: 500;
 }
 .hello-copy > p:not(.hello-kicker) {
   max-width: 32rem;
   margin: 1.4rem 0 0;
   font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.84);
+  color: var(--ink);
 }
 .hello-by {
   display: flex;
@@ -5299,7 +5297,7 @@ html[data-motion="paused"] .ind-live::before {
   gap: 0.4rem 0.9rem;
   margin-top: 2rem;
   padding-top: 1.2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(23, 37, 84, 0.25);
   max-width: 28rem;
 }
 .hello-by b {
@@ -5308,7 +5306,7 @@ html[data-motion="paused"] .ind-live::before {
   font-weight: 650;
 }
 .hello-by span {
-  color: var(--yellow);
+  color: var(--ink-2);
   font-weight: 500;
 }
 .hello-link {
@@ -5317,30 +5315,29 @@ html[data-motion="paused"] .ind-live::before {
   gap: 0.45rem;
   margin-top: 1.6rem;
   font-weight: 600;
-  color: #fff;
-  border-bottom: 1.5px solid var(--yellow);
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--ink);
   padding-bottom: 0.2rem;
   transition: gap 0.3s var(--ease-out);
 }
 .hello-link:hover {
   gap: 0.75rem;
 }
+/* the D: a straight stem on the left, a round bowl on the right */
 .hello-film {
   position: relative;
   justify-self: center;
   width: min(100%, 400px, calc(74svh * 9 / 16));
   aspect-ratio: 9 / 16;
   margin: 0;
-  border-radius: 30px;
+  border-radius: 24px 50% 50% 24px / 24px 28% 28% 24px;
   overflow: hidden;
   background: #0d1633;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 40px 100px rgba(5, 10, 30, 0.5);
-  transform: rotate(2deg);
+  box-shadow: 0 40px 90px rgba(120, 84, 0, 0.35);
   transition: transform 0.8s var(--ease-out);
 }
-.hello-film:hover,
-.hello-film[data-playing="true"] {
-  transform: rotate(0deg);
+.hello-film:hover {
+  transform: translateY(-6px);
 }
 .hello-film video {
   display: block;
@@ -5400,14 +5397,10 @@ html[data-motion="paused"] .ind-live::before {
   }
   .hello-film {
     width: min(100%, 360px);
-    transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .hello-play-dot {
     animation: none;
-  }
-  .hello-film {
-    transform: none;
   }
 }
